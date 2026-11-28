@@ -1,0 +1,131 @@
+import { useState, useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, MessageCircle } from 'lucide-react';
+import { Wordmark } from '../ui/Wordmark';
+import { Button } from '../ui/Button';
+import { getWhatsAppUrl } from '../../config/siteConfig';
+
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Our Work', to: '/portfolio' },
+  { label: 'Contact', to: '/contact' },
+];
+
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-200 border-b ${
+        scrolled
+          ? 'bg-[#101B3D]/95 backdrop-blur-md border-[#D4AF65]/20'
+          : 'bg-[#101B3D] border-[#F5F1E8]/10'
+      }`}
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-6">
+        <Wordmark />
+
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `text-sm font-medium tracking-wide transition-colors duration-200 py-1 ${
+                  isActive
+                    ? 'text-[#D4AF65]'
+                    : 'text-[#F5F1E8]/85 hover:text-[#D4AF65]'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center">
+          <Button to="/contact" variant="primary" size="sm">
+            Let&apos;s Talk
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-[0.5rem] border border-[#D4AF65]/30 text-[#F5F1E8] hover:text-[#D4AF65] hover:border-[#D4AF65] transition-colors"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="md:hidden border-t border-[#D4AF65]/20 bg-[#101B3D] px-4 py-5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `py-3 px-3.5 rounded-[0.5rem] text-base font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#172957] text-[#D4AF65]'
+                      : 'text-[#F5F1E8] hover:bg-[#172957]/60'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <div className="pt-3 mt-2 border-t border-[#F5F1E8]/10 grid grid-cols-1 gap-2.5">
+              <Button to="/contact" variant="primary" size="md" className="w-full">
+                Let&apos;s Talk
+              </Button>
+              <Button
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outline"
+                size="md"
+                className="w-full"
+              >
+                <MessageCircle className="h-4 w-4 text-[#D4AF65]" aria-hidden="true" />
+                WhatsApp Us
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

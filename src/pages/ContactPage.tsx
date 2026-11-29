@@ -275,6 +275,7 @@ export function ContactPage() {
                       name="name"
                       type="text"
                       required
+                      maxLength={120}
                       value={values.name}
                       onChange={(e) => handleChange('name', e.target.value)}
                       placeholder="Your full name"
@@ -300,6 +301,7 @@ export function ContactPage() {
                       name="businessName"
                       type="text"
                       required
+                      maxLength={160}
                       value={values.businessName}
                       onChange={(e) => handleChange('businessName', e.target.value)}
                       placeholder="Company or brand name"
@@ -327,6 +329,7 @@ export function ContactPage() {
                       name="email"
                       type="email"
                       required
+                      maxLength={254}
                       value={values.email}
                       onChange={(e) => handleChange('email', e.target.value)}
                       placeholder="you@company.com"
@@ -352,6 +355,7 @@ export function ContactPage() {
                       name="phone"
                       type="tel"
                       required
+                      maxLength={40}
                       value={values.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
                       placeholder="+91 9088559797"
@@ -440,6 +444,7 @@ export function ContactPage() {
                     name="description"
                     rows={5}
                     required
+                    maxLength={5000}
                     value={values.description}
                     onChange={(e) => handleChange('description', e.target.value)}
                     placeholder="Tell us about your business, goals, timeline and any current website or social links."

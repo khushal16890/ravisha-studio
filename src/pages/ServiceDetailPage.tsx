@@ -6,6 +6,7 @@ import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { getServiceBySlug, servicesData, type ServiceVisualExample } from '../data/services';
+import { siteConfig } from '../config/siteConfig';
 
 function ServiceVisualPreview({ example }: { example: ServiceVisualExample }) {
   return (
@@ -94,26 +95,74 @@ export function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <Section tone="primary" spacing="generous">
-        <div className="max-w-xl mx-auto text-center">
-          <h1 className="font-heading text-3xl sm:text-4xl font-semibold text-[#F5F1E8]">
-            Service Not Found
-          </h1>
-          <p className="mt-4 text-[#AAB2C5]">
-            The service page you requested could not be found. Browse all Rivisha Studio
-            capabilities below.
-          </p>
-          <div className="mt-8">
-            <Button to="/services" variant="primary" size="md">
-              Back to Services
-            </Button>
+      <>
+        <SEO
+          title="Service Not Found"
+          description="The requested Rivisha Studio service could not be found."
+          path="/404"
+          noindex
+        />
+        <Section tone="primary" spacing="generous">
+          <div className="max-w-xl mx-auto text-center">
+            <h1 className="font-heading text-3xl sm:text-4xl font-semibold text-[#F5F1E8]">
+              Service Not Found
+            </h1>
+            <p className="mt-4 text-[#AAB2C5]">
+              The service page you requested could not be found. Browse all Rivisha Studio
+              capabilities below.
+            </p>
+            <div className="mt-8">
+              <Button to="/services" variant="primary" size="md">
+                Back to Services
+              </Button>
+            </div>
           </div>
-        </div>
-      </Section>
+        </Section>
+      </>
     );
   }
 
   const otherServices = servicesData.filter((s) => s.slug !== service.slug);
+  const serviceUrl = `${siteConfig.siteUrl.replace(/\/$/, '')}/services/${service.slug}`;
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.name,
+      description: service.shortDescription,
+      url: serviceUrl,
+      provider: {
+        '@type': 'Organization',
+        name: 'Rivisha Studio',
+        url: siteConfig.siteUrl,
+      },
+      areaServed: 'Worldwide',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: siteConfig.siteUrl,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Services',
+          item: `${siteConfig.siteUrl.replace(/\/$/, '')}/services`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: service.name,
+          item: serviceUrl,
+        },
+      ],
+    },
+  ];
 
   return (
     <>
@@ -121,6 +170,7 @@ export function ServiceDetailPage() {
         title={service.name}
         description={`${service.name} by Rivisha Studio — ${service.shortDescription}`}
         path={`/services/${service.slug}`}
+        structuredData={structuredData}
       />
 
       {/* Hero */}

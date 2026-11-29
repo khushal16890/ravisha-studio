@@ -8,6 +8,8 @@ export function NotFoundPage() {
       <SEO
         title="Page Not Found"
         description="The page you are looking for could not be found on Rivisha Studio."
+        path="/404"
+        noindex
       />
       <Section tone="primary" spacing="generous">
         <div className="max-w-xl mx-auto text-center py-8">

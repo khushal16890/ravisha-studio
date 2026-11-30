@@ -9,8 +9,8 @@ interface SectionProps {
 }
 
 const toneClasses = {
-  primary: 'bg-[#101B3D]',
-  secondary: 'bg-[#14234B]',
+  primary: 'bg-[#2A1B17]',
+  secondary: 'bg-[#3D2C24]',
 };
 
 const spacingClasses = {
@@ -53,16 +53,16 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignment} ${className}`}>
       {eyebrow && (
-        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF65]">
-          <span className="h-px w-5 bg-[#D4AF65]" aria-hidden="true" />
+        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+          <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
           {eyebrow}
         </p>
       )}
-      <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#F5F1E8] leading-[1.18]">
+      <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#F7F1E8] leading-[1.18]">
         {title}
       </h2>
       {description && (
-        <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#AAB2C5]">
+        <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#CFC2B2]">
           {description}
         </p>
       )}

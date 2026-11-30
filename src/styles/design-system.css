@@ -1,15 +1,15 @@
 :root {
   /* Brand Color Palette */
-  --color-primary: #101b3d;
-  --color-secondary: #172957;
-  --color-surface-elevated: #1c3166;
-  --color-accent: #d4af65;
-  --color-accent-hover: #c39c50;
-  --color-light: #f5f1e8;
-  --color-text-muted: #aab2c5;
-  --color-border-subtle: rgba(212, 175, 101, 0.18);
-  --color-border-strong: rgba(212, 175, 101, 0.45);
-  --color-border-ivory: rgba(245, 241, 232, 0.12);
+  --color-primary: #2A1B17;
+  --color-secondary: #49372E;
+  --color-surface-elevated: #49372E;
+  --color-accent: #D8C4A5;
+  --color-accent-hover: #C5AD8A;
+  --color-light: #F7F1E8;
+  --color-text-muted: #CFC2B2;
+  --color-border-subtle: rgba(216, 196, 165, 0.18);
+  --color-border-strong: rgba(216, 196, 165, 0.45);
+  --color-border-ivory: rgba(247, 241, 232, 0.12);
 
   /* Typography */
   --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;

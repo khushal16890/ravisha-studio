@@ -139,7 +139,7 @@ app.post('/api/enquiries', async (req, res) => {
       savedToDatabase: true,
       emailDelivered: true,
       id: enquiryId,
-      message: 'Enquiry saved and delivered to Rivisha Studio via email.',
+      message: 'Enquiry saved and delivered to Ravisha Studios via email.',
     });
   }
 
@@ -179,6 +179,6 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(port, '0.0.0.0', () => {
-  console.log(`Rivisha Studio API listening on port ${port}`);
+  console.log(`Ravisha Studios API listening on port ${port}`);
   console.log(`SQLite database ready at ${dbPath}`);
 });

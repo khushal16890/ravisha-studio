@@ -2,15 +2,15 @@
 @import "./styles/design-system.css";
 
 @theme {
-  --color-royal-950: #0a122a;
-  --color-royal-900: #101b3d;
-  --color-royal-800: #172957;
-  --color-royal-700: #1f3670;
-  --color-gold-400: #e0be78;
-  --color-gold-500: #d4af65;
-  --color-gold-600: #c39c50;
-  --color-ivory-100: #f5f1e8;
-  --color-silver-300: #aab2c5;
+  --color-royal-950: #21140F;
+  --color-royal-900: #2A1B17;
+  --color-royal-800: #49372E;
+  --color-royal-700: #5A473C;
+  --color-gold-400: #E6D7BF;
+  --color-gold-500: #D8C4A5;
+  --color-gold-600: #C5AD8A;
+  --color-ivory-100: #F7F1E8;
+  --color-silver-300: #CFC2B2;
 
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

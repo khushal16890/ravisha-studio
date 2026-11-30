@@ -35,7 +35,7 @@ export async function sendEnquiryEmail(enquiry, enquiryId) {
     },
   });
 
-  const subject = `New Rivisha Studio Enquiry (#${enquiryId}) — ${enquiry.businessName}`;
+  const subject = `New Ravisha Studios Enquiry (#${enquiryId}) — ${enquiry.businessName}`;
 
   const textBody = [
     `New Project Enquiry (#${enquiryId})`,
@@ -51,10 +51,10 @@ export async function sendEnquiryEmail(enquiry, enquiryId) {
   ].join('\n');
 
   const htmlBody = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #101B3D; border: 1px solid #D4AF65; border-radius: 8px; overflow: hidden;">
-      <div style="background: #101B3D; color: #F5F1E8; padding: 20px 24px;">
-        <h2 style="margin: 0; font-size: 20px; color: #D4AF65;">RIVISHA STUDIO — New Project Enquiry</h2>
-        <p style="margin: 6px 0 0; font-size: 13px; color: #AAB2C5;">Database Reference #${escapeHtml(enquiryId)}</p>
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #2A1B17; border: 1px solid #D8C4A5; border-radius: 8px; overflow: hidden;">
+      <div style="background: #2A1B17; color: #F7F1E8; padding: 20px 24px;">
+        <h2 style="margin: 0; font-size: 20px; color: #D8C4A5;">RAVISHA STUDIOS — New Project Enquiry</h2>
+        <p style="margin: 6px 0 0; font-size: 13px; color: #CFC2B2;">Database Reference #${escapeHtml(enquiryId)}</p>
       </div>
       <div style="padding: 24px; background: #ffffff;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -65,7 +65,7 @@ export async function sendEnquiryEmail(enquiry, enquiryId) {
           <tr><td style="padding: 8px 0; font-weight: bold;">Service Required:</td><td>${escapeHtml(enquiry.service)}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold;">Estimated Budget:</td><td>${escapeHtml(enquiry.budget)}</td></tr>
         </table>
-        <div style="margin-top: 18px; padding: 14px; background: #F5F1E8; border-left: 3px solid #D4AF65;">
+        <div style="margin-top: 18px; padding: 14px; background: #F7F1E8; border-left: 3px solid #D8C4A5;">
           <strong style="display: block; margin-bottom: 6px;">Project Description:</strong>
           <p style="margin: 0; white-space: pre-wrap; line-height: 1.5;">${escapeHtml(enquiry.description)}</p>
         </div>
@@ -75,7 +75,7 @@ export async function sendEnquiryEmail(enquiry, enquiryId) {
 
   try {
     await transporter.sendMail({
-      from: `"Rivisha Studio Website" <${smtpUser}>`,
+      from: `"Ravisha Studios Website" <${smtpUser}>`,
       to: toEmail,
       replyTo: enquiry.email,
       subject,

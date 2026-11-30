@@ -44,22 +44,22 @@ export function AboutPage() {
     <>
       <SEO
         title="About Us"
-        description="Learn about Rivisha Studio's philosophy, mission, vision and integrated approach to creative branding, digital marketing and web development."
+        description="Learn about Ravisha Studios' philosophy, mission, vision and integrated approach to creative branding, digital marketing and web development."
         path="/about"
       />
 
       {/* Hero Header */}
-      <Section tone="primary" spacing="normal" className="border-b border-[#D4AF65]/15">
+      <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
         <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF65]">
-            <span className="h-px w-5 bg-[#D4AF65]" aria-hidden="true" />
-            About Rivisha Studio
+          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
+            About Ravisha Studios
           </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F1E8] leading-[1.15]">
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
             Creative Thinking. Strategic Execution. Meaningful Growth.
           </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#AAB2C5]">
-            Rivisha Studio is a creative and digital growth agency built to help modern
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">
+            Ravisha Studios is a creative and digital growth agency built to help modern
             businesses present themselves with clarity, consistency and authority online.
           </p>
         </div>
@@ -71,16 +71,16 @@ export function AboutPage() {
           <div className="lg:col-span-6 space-y-5">
             <SectionHeading
               eyebrow="Our Story"
-              title="Why Rivisha Studio Was Started"
+              title="Why Ravisha Studios Was Started"
             />
-            <p className="text-base leading-relaxed text-[#AAB2C5]">
+            <p className="text-base leading-relaxed text-[#CFC2B2]">
               Many ambitious businesses know they need a stronger digital presence, yet end up
               managing disconnected vendors—one person for graphics, another for ads, and a third
               for their website. The result is often mixed messaging, inconsistent visuals and slow
               progress.
             </p>
-            <p className="text-base leading-relaxed text-[#AAB2C5]">
-              Rivisha Studio was established to bridge that gap: bringing brand management,
+            <p className="text-base leading-relaxed text-[#CFC2B2]">
+              Ravisha Studios was established to bridge that gap: bringing brand management,
               content creation, social media, performance marketing and website development into one
               focused studio where every piece serves the same growth objective.
             </p>
@@ -91,12 +91,12 @@ export function AboutPage() {
               eyebrow="Our Approach"
               title="How We Approach Branding & Marketing"
             />
-            <p className="text-base leading-relaxed text-[#AAB2C5]">
+            <p className="text-base leading-relaxed text-[#CFC2B2]">
               We believe digital branding and performance marketing are not separate worlds. Strong
               brand identity lowers acquisition costs because prospects trust what they see; smart
               marketing ensures that brand reaches the right decision-makers.
             </p>
-            <p className="text-base leading-relaxed text-[#AAB2C5]">
+            <p className="text-base leading-relaxed text-[#CFC2B2]">
               From refining how your brand sounds to structuring high-converting landing pages and
               ad funnels, our approach balances editorial taste with disciplined execution.
             </p>
@@ -107,28 +107,28 @@ export function AboutPage() {
       {/* Mission & Vision */}
       <Section tone="primary" spacing="normal">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card tone="elevated" className="border-[#D4AF65]/30">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF65]">
+          <Card tone="elevated" className="border-[#D8C4A5]/30">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Our Mission
             </p>
-            <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-semibold text-[#F5F1E8]">
+            <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-semibold text-[#F7F1E8]">
               Elevate Digital Presence With Substance
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#AAB2C5]">
+            <p className="mt-4 text-base leading-relaxed text-[#CFC2B2]">
               To equip growing businesses with cohesive brand identities, purposeful content,
               high-performing campaigns and reliable digital platforms that earn lasting customer
               trust.
             </p>
           </Card>
 
-          <Card tone="elevated" className="border-[#D4AF65]/30">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF65]">
+          <Card tone="elevated" className="border-[#D8C4A5]/30">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Our Vision
             </p>
-            <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-semibold text-[#F5F1E8]">
+            <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-semibold text-[#F7F1E8]">
               Long-Term Creative &amp; Growth Partnerships
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#AAB2C5]">
+            <p className="mt-4 text-base leading-relaxed text-[#CFC2B2]">
               To be the trusted digital growth partner businesses rely on—not for quick trends,
               but for steady, strategic brand building that compounds year after year.
             </p>
@@ -149,13 +149,13 @@ export function AboutPage() {
             const Icon = pillar.icon;
             return (
               <Card key={pillar.title}>
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] bg-[#101B3D] border border-[#D4AF65]/30">
-                  <Icon className="h-5 w-5 text-[#D4AF65]" aria-hidden="true" />
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
+                  <Icon className="h-5 w-5 text-[#D8C4A5]" aria-hidden="true" />
                 </div>
-                <h3 className="font-heading text-xl font-semibold text-[#F5F1E8]">
+                <h3 className="font-heading text-xl font-semibold text-[#F7F1E8]">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#AAB2C5]">
+                <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#CFC2B2]">
                   {pillar.description}
                 </p>
               </Card>
@@ -166,12 +166,12 @@ export function AboutPage() {
 
       {/* Why Businesses Choose Us */}
       <Section tone="primary" spacing="normal">
-        <div className="rounded-[1rem] bg-[#132147] border border-[#D4AF65]/25 p-7 sm:p-11">
+        <div className="rounded-[1rem] bg-[#3D2C24] border border-[#D8C4A5]/25 p-7 sm:p-11">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Partnership"
-                title="Why Businesses Choose Rivisha Studio"
+                title="Why Businesses Choose Ravisha Studios"
               />
               <div className="mt-7">
                 <Button to="/contact" variant="primary" size="md">
@@ -186,10 +186,10 @@ export function AboutPage() {
                 {reasonsToChoose.map((reason) => (
                   <li
                     key={reason}
-                    className="flex items-start gap-3.5 rounded-[0.625rem] bg-[#101B3D]/70 border border-[#F5F1E8]/10 px-4 py-3.5 text-sm sm:text-[15px] text-[#F5F1E8]"
+                    className="flex items-start gap-3.5 rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/10 px-4 py-3.5 text-sm sm:text-[15px] text-[#F7F1E8]"
                   >
                     <span
-                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D4AF65]"
+                      className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D8C4A5]"
                       aria-hidden="true"
                     />
                     <span>{reason}</span>

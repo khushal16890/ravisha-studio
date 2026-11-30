@@ -36,13 +36,13 @@ export type ButtonProps = ActionButtonProps | RouterLinkButtonProps | ExternalLi
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#D4AF65] text-[#101B3D] hover:bg-[#e0be78] border border-[#D4AF65] font-semibold',
+    'bg-[#D8C4A5] text-[#2A1B17] hover:bg-[#E6D7BF] border border-[#D8C4A5] font-semibold',
   secondary:
-    'bg-[#172957] text-[#F5F1E8] hover:bg-[#1f3670] border border-[#D4AF65]/35 font-medium',
+    'bg-[#49372E] text-[#F7F1E8] hover:bg-[#5A473C] border border-[#D8C4A5]/35 font-medium',
   outline:
-    'bg-transparent text-[#F5F1E8] hover:border-[#D4AF65] hover:text-[#D4AF65] border border-[#F5F1E8]/25 font-medium',
+    'bg-transparent text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] border border-[#F7F1E8]/25 font-medium',
   ghost:
-    'bg-transparent text-[#D4AF65] hover:text-[#e0be78] border border-transparent font-medium px-0',
+    'bg-transparent text-[#D8C4A5] hover:text-[#E6D7BF] border border-transparent font-medium px-0',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -52,7 +52,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#101B3D] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
+  'inline-flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C4A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1B17] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;

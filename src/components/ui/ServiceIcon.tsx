@@ -6,7 +6,7 @@ interface ServiceIconProps {
   className?: string;
 }
 
-export function ServiceIcon({ name, className = 'h-5 w-5 text-[#D4AF65]' }: ServiceIconProps) {
+export function ServiceIcon({ name, className = 'h-5 w-5 text-[#D8C4A5]' }: ServiceIconProps) {
   switch (name) {
     case 'Camera':
       return <Camera className={className} strokeWidth={1.75} aria-hidden="true" />;

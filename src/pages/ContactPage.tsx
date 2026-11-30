@@ -198,7 +198,7 @@ export function ContactPage() {
   };
 
   const buildDirectSummary = () =>
-    `Hello Rivisha Studio,\nName: ${values.name || '-'}\nBusiness: ${
+    `Hello Ravisha Studios,\nName: ${values.name || '-'}\nBusiness: ${
       values.businessName || '-'
     }\nPhone: ${values.phone || '-'}\nEmail: ${values.email || '-'}\nService: ${
       values.service || '-'
@@ -207,27 +207,27 @@ export function ContactPage() {
     }`;
 
   const inputBaseClass =
-    'w-full rounded-[0.5rem] bg-[#101B3D] border px-3.5 sm:px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#AAB2C5]/60 focus:outline-none focus:ring-2 focus:ring-[#D4AF65] transition-colors';
+    'w-full rounded-[0.5rem] bg-[#2A1B17] border px-3.5 sm:px-4 py-3 text-sm text-[#F7F1E8] placeholder:text-[#CFC2B2]/60 focus:outline-none focus:ring-2 focus:ring-[#D8C4A5] transition-colors';
 
   return (
     <>
       <SEO
         title="Contact Us"
-        description="Start a project or request a consultation with Rivisha Studio. Reach us via our project enquiry form, email, phone or WhatsApp."
+        description="Start a project or request a consultation with Ravisha Studios. Reach us via our project enquiry form, email, phone or WhatsApp."
         path="/contact"
       />
 
       {/* Page Header */}
-      <Section tone="primary" spacing="normal" className="border-b border-[#D4AF65]/15">
+      <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
         <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF65]">
-            <span className="h-px w-5 bg-[#D4AF65]" aria-hidden="true" />
+          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
             Contact &amp; Enquiries
           </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F5F1E8] leading-[1.15]">
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
             Let&apos;s Discuss Your Brand &amp; Growth Goals
           </h1>
-          <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg leading-relaxed text-[#AAB2C5]">
+          <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg leading-relaxed text-[#CFC2B2]">
             Share a few details about your business and what you want to achieve. We review every
             enquiry personally and respond with clear next steps.
           </p>
@@ -240,11 +240,11 @@ export function ContactPage() {
           {/* Contact Form */}
           <div className="lg:col-span-7">
             <Card className="p-5 sm:p-8 lg:p-9">
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#F5F1E8]">
+              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#F7F1E8]">
                 Project Enquiry Form
               </h2>
-              <p className="mt-2 text-sm text-[#AAB2C5]">
-                Fields marked with <span className="text-[#D4AF65]">*</span> are required.
+              <p className="mt-2 text-sm text-[#CFC2B2]">
+                Fields marked with <span className="text-[#D8C4A5]">*</span> are required.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 sm:mt-7 space-y-5">
@@ -266,9 +266,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Name <span className="text-[#D4AF65]">*</span>
+                      Name <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <input
                       id="name"
@@ -281,7 +281,7 @@ export function ContactPage() {
                       placeholder="Your full name"
                       aria-invalid={Boolean(errors.name)}
                       className={`${inputBaseClass} ${
-                        errors.name ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.name ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     />
                     {errors.name && (
@@ -292,9 +292,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="businessName"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Business Name <span className="text-[#D4AF65]">*</span>
+                      Business Name <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <input
                       id="businessName"
@@ -307,7 +307,7 @@ export function ContactPage() {
                       placeholder="Company or brand name"
                       aria-invalid={Boolean(errors.businessName)}
                       className={`${inputBaseClass} ${
-                        errors.businessName ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.businessName ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     />
                     {errors.businessName && (
@@ -320,9 +320,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Email <span className="text-[#D4AF65]">*</span>
+                      Email <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <input
                       id="email"
@@ -335,7 +335,7 @@ export function ContactPage() {
                       placeholder="you@company.com"
                       aria-invalid={Boolean(errors.email)}
                       className={`${inputBaseClass} ${
-                        errors.email ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.email ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     />
                     {errors.email && (
@@ -346,9 +346,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Phone Number <span className="text-[#D4AF65]">*</span>
+                      Phone Number <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <input
                       id="phone"
@@ -361,7 +361,7 @@ export function ContactPage() {
                       placeholder="+91 9088559797"
                       aria-invalid={Boolean(errors.phone)}
                       className={`${inputBaseClass} ${
-                        errors.phone ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.phone ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     />
                     {errors.phone && (
@@ -374,9 +374,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="service"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Service Required <span className="text-[#D4AF65]">*</span>
+                      Service Required <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <select
                       id="service"
@@ -386,7 +386,7 @@ export function ContactPage() {
                       onChange={(e) => handleChange('service', e.target.value)}
                       aria-invalid={Boolean(errors.service)}
                       className={`${inputBaseClass} ${
-                        errors.service ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.service ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     >
                       <option value="">Select a service</option>
@@ -404,9 +404,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="budget"
-                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                     >
-                      Estimated Budget <span className="text-[#D4AF65]">*</span>
+                      Estimated Budget <span className="text-[#D8C4A5]">*</span>
                     </label>
                     <select
                       id="budget"
@@ -416,7 +416,7 @@ export function ContactPage() {
                       onChange={(e) => handleChange('budget', e.target.value)}
                       aria-invalid={Boolean(errors.budget)}
                       className={`${inputBaseClass} ${
-                        errors.budget ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                        errors.budget ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
                     >
                       <option value="">Select budget range</option>
@@ -435,9 +435,9 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="description"
-                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] mb-2"
+                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#F7F1E8] mb-2"
                   >
-                    Project Description <span className="text-[#D4AF65]">*</span>
+                    Project Description <span className="text-[#D8C4A5]">*</span>
                   </label>
                   <textarea
                     id="description"
@@ -450,7 +450,7 @@ export function ContactPage() {
                     placeholder="Tell us about your business, goals, timeline and any current website or social links."
                     aria-invalid={Boolean(errors.description)}
                     className={`${inputBaseClass} resize-y ${
-                      errors.description ? 'border-red-400' : 'border-[#F5F1E8]/18'
+                      errors.description ? 'border-red-400' : 'border-[#F7F1E8]/18'
                     }`}
                   />
                   {errors.description && (
@@ -472,10 +472,10 @@ export function ContactPage() {
                 {status === 'error' && (
                   <div
                     role="alert"
-                    className="rounded-[0.625rem] bg-amber-950/60 border border-[#D4AF65]/50 p-4 space-y-3 text-sm text-[#F5F1E8]"
+                    className="rounded-[0.625rem] bg-amber-950/60 border border-[#D8C4A5]/50 p-4 space-y-3 text-sm text-[#F7F1E8]"
                   >
                     <div className="flex items-start gap-3">
-                      <AlertTriangle className="h-5 w-5 text-[#D4AF65] shrink-0 mt-0.5" />
+                      <AlertTriangle className="h-5 w-5 text-[#D8C4A5] shrink-0 mt-0.5" />
                       <span>{submitMessage}</span>
                     </div>
                     <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:pl-8">
@@ -490,7 +490,7 @@ export function ContactPage() {
                       </Button>
                       <Button
                         href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-                          `Project Enquiry — ${values.businessName || 'Rivisha Studio'}`
+                          `Project Enquiry — ${values.businessName || 'Ravisha Studios'}`
                         )}&body=${encodeURIComponent(buildDirectSummary())}`}
                         variant="outline"
                         size="sm"
@@ -521,7 +521,7 @@ export function ContactPage() {
                     size="lg"
                     className="w-full sm:w-auto"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#D4AF65]" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-[#D8C4A5]" aria-hidden="true" />
                     Send on WhatsApp
                   </Button>
                 </div>
@@ -531,14 +531,14 @@ export function ContactPage() {
 
           {/* Direct Contact & Consultation */}
           <div className="lg:col-span-5 space-y-6">
-            <Card tone="elevated" className="border-[#D4AF65]/30 p-5 sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF65]">
+            <Card tone="elevated" className="border-[#D8C4A5]/30 p-5 sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
                 Direct Enquiry
               </p>
-              <h2 className="mt-2 font-heading text-2xl font-semibold text-[#F5F1E8]">
+              <h2 className="mt-2 font-heading text-2xl font-semibold text-[#F7F1E8]">
                 Prefer a Quick Conversation?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#AAB2C5]">
+              <p className="mt-3 text-sm leading-relaxed text-[#CFC2B2]">
                 Reach out directly on WhatsApp or email to book a discovery consultation and talk
                 through your requirements.
               </p>
@@ -569,18 +569,18 @@ export function ContactPage() {
             </Card>
 
             <Card className="p-5 sm:p-7">
-              <h3 className="font-heading text-xl font-semibold text-[#F5F1E8]">
+              <h3 className="font-heading text-xl font-semibold text-[#F7F1E8]">
                 Studio Details
               </h3>
               <dl className="mt-4 space-y-4 text-sm">
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF65]">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8C4A5]">
                     Business Email
                   </dt>
-                  <dd className="mt-1 text-[#F5F1E8] break-all">
+                  <dd className="mt-1 text-[#F7F1E8] break-all">
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="hover:text-[#D4AF65] transition-colors"
+                      className="hover:text-[#D8C4A5] transition-colors"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -588,7 +588,7 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF65]">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8C4A5]">
                     Phone &amp; WhatsApp Numbers
                   </dt>
                   <dd className="mt-2 space-y-2">
@@ -596,19 +596,19 @@ export function ContactPage() {
                       <div key={phone.href} className="flex flex-wrap items-center justify-between gap-2">
                         <a
                           href={phone.href}
-                          className="inline-flex items-center gap-2 text-[#F5F1E8] hover:text-[#D4AF65] transition-colors font-medium"
+                          className="inline-flex items-center gap-2 text-[#F7F1E8] hover:text-[#D8C4A5] transition-colors font-medium"
                         >
-                          <Phone className="h-3.5 w-3.5 text-[#D4AF65]" aria-hidden="true" />
+                          <Phone className="h-3.5 w-3.5 text-[#D8C4A5]" aria-hidden="true" />
                           <span>{phone.display}</span>
                         </a>
-                        <span className="text-xs text-[#AAB2C5]">{phone.label}</span>
+                        <span className="text-xs text-[#CFC2B2]">{phone.label}</span>
                       </div>
                     ))}
                   </dd>
                 </div>
 
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF65]">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8C4A5]">
                     Social Channels
                   </dt>
                   <dd className="mt-2 flex flex-wrap items-center gap-3">
@@ -616,7 +616,7 @@ export function ContactPage() {
                       href={siteConfig.social.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[0.5rem] bg-[#101B3D] border border-[#D4AF65]/25 px-3.5 py-2 text-xs font-medium text-[#F5F1E8] hover:border-[#D4AF65] hover:text-[#D4AF65] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[0.5rem] bg-[#2A1B17] border border-[#D8C4A5]/25 px-3.5 py-2 text-xs font-medium text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] transition-colors"
                     >
                       <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
                       Instagram
@@ -625,7 +625,7 @@ export function ContactPage() {
                       href={siteConfig.social.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[0.5rem] bg-[#101B3D] border border-[#D4AF65]/25 px-3.5 py-2 text-xs font-medium text-[#F5F1E8] hover:border-[#D4AF65] hover:text-[#D4AF65] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[0.5rem] bg-[#2A1B17] border border-[#D8C4A5]/25 px-3.5 py-2 text-xs font-medium text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] transition-colors"
                     >
                       <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                       LinkedIn
@@ -637,12 +637,12 @@ export function ContactPage() {
 
             <Card className="p-5 sm:p-7">
               <div className="flex items-start gap-3">
-                <Clock className="h-5 w-5 text-[#D4AF65] shrink-0 mt-0.5" aria-hidden="true" />
+                <Clock className="h-5 w-5 text-[#D8C4A5] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="font-heading text-lg font-semibold text-[#F5F1E8]">
+                  <h3 className="font-heading text-lg font-semibold text-[#F7F1E8]">
                     Book a Consultation
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#AAB2C5]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#CFC2B2]">
                     Every engagement starts with a focused discovery conversation to understand
                     your brand, timeline and growth priorities—with zero obligation.
                   </p>

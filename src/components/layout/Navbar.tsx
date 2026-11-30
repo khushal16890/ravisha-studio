@@ -41,8 +41,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#101B3D]/95 backdrop-blur-md border-[#D4AF65]/20'
-          : 'bg-[#101B3D] border-[#F5F1E8]/10'
+          ? 'bg-[#2A1B17]/95 backdrop-blur-md border-[#D8C4A5]/20'
+          : 'bg-[#2A1B17] border-[#F7F1E8]/10'
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-6">
@@ -57,8 +57,8 @@ export function Navbar() {
               className={({ isActive }) =>
                 `text-sm font-medium tracking-wide transition-colors duration-200 py-1 ${
                   isActive
-                    ? 'text-[#D4AF65]'
-                    : 'text-[#F5F1E8]/85 hover:text-[#D4AF65]'
+                    ? 'text-[#D8C4A5]'
+                    : 'text-[#F7F1E8]/85 hover:text-[#D8C4A5]'
                 }`
               }
             >
@@ -79,7 +79,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-[0.5rem] border border-[#D4AF65]/30 text-[#F5F1E8] hover:text-[#D4AF65] hover:border-[#D4AF65] transition-colors"
+          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-[0.5rem] border border-[#D8C4A5]/30 text-[#F7F1E8] hover:text-[#D8C4A5] hover:border-[#D8C4A5] transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -88,7 +88,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="md:hidden border-t border-[#D4AF65]/20 bg-[#101B3D] px-4 py-5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="md:hidden border-t border-[#D8C4A5]/20 bg-[#2A1B17] px-4 py-5 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {navLinks.map((item) => (
@@ -99,15 +99,15 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `py-3 px-3.5 rounded-[0.5rem] text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#172957] text-[#D4AF65]'
-                      : 'text-[#F5F1E8] hover:bg-[#172957]/60'
+                      ? 'bg-[#49372E] text-[#D8C4A5]'
+                      : 'text-[#F7F1E8] hover:bg-[#49372E]/60'
                   }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-3 mt-2 border-t border-[#F5F1E8]/10 grid grid-cols-1 gap-2.5">
+            <div className="pt-3 mt-2 border-t border-[#F7F1E8]/10 grid grid-cols-1 gap-2.5">
               <Button to="/contact" variant="primary" size="md" className="w-full">
                 Let&apos;s Talk
               </Button>
@@ -119,7 +119,7 @@ export function Navbar() {
                 size="md"
                 className="w-full"
               >
-                <MessageCircle className="h-4 w-4 text-[#D4AF65]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-[#D8C4A5]" aria-hidden="true" />
                 WhatsApp Us
               </Button>
             </div>

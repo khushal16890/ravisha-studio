@@ -17,35 +17,35 @@ export function ProjectPreviewVisual({ project, className = '' }: ProjectPreview
       role="img"
       aria-label={project.altText}
       style={{ backgroundColor: visualPalette.bg }}
-      className={`relative overflow-hidden rounded-[0.625rem] border border-[#D4AF65]/25 aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between ${className}`}
+      className={`relative overflow-hidden rounded-[0.625rem] border border-[#D8C4A5]/25 aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between ${className}`}
     >
       {/* Subtle geometric frame lines */}
       <div
-        className="pointer-events-none absolute inset-3 rounded-[0.375rem] border border-[#F5F1E8]/8"
+        className="pointer-events-none absolute inset-3 rounded-[0.375rem] border border-[#F7F1E8]/8"
         aria-hidden="true"
       />
 
       <div className="relative z-10 flex items-center justify-between gap-3">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#D4AF65]">
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#D8C4A5]">
           {visualPalette.label}
         </span>
-        <span className="text-[11px] text-[#AAB2C5]">{industry}</span>
+        <span className="text-[11px] text-[#CFC2B2]">{industry}</span>
       </div>
 
       <div className="relative z-10 my-auto py-3">
-        <p className="font-heading text-xl sm:text-2xl font-semibold text-[#F5F1E8] leading-snug">
+        <p className="font-heading text-xl sm:text-2xl font-semibold text-[#F7F1E8] leading-snug">
           {visualPalette.headline}
         </p>
-        <p className="mt-1.5 text-xs sm:text-sm text-[#AAB2C5] max-w-sm leading-relaxed">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#CFC2B2] max-w-sm leading-relaxed">
           {visualPalette.subline}
         </p>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between border-t border-[#F5F1E8]/10 pt-3">
-        <span className="text-[11px] text-[#F5F1E8]/75">{category}</span>
+      <div className="relative z-10 flex items-center justify-between border-t border-[#F7F1E8]/10 pt-3">
+        <span className="text-[11px] text-[#F7F1E8]/75">{category}</span>
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-1.5 w-6 rounded-full bg-[#D4AF65]/80" />
-          <span className="h-1.5 w-2 rounded-full bg-[#F5F1E8]/25" />
+          <span className="h-1.5 w-6 rounded-full bg-[#D8C4A5]/80" />
+          <span className="h-1.5 w-2 rounded-full bg-[#F7F1E8]/25" />
         </div>
       </div>
     </div>

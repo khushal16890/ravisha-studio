@@ -2,9 +2,9 @@
  * Central site configuration with configurable environment variables.
  */
 export const siteConfig = {
-  brandName: 'RIVISHA STUDIO',
+  brandName: 'RAVISHA STUDIOS',
   brandTagline: 'Creative & Digital Growth Agency',
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://rivishastudio.com',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://ravishastudios.com',
 
   contact: {
     email: import.meta.env.VITE_CONTACT_EMAIL || 'lepri69gg82@gmail.com',
@@ -25,8 +25,8 @@ export const siteConfig = {
   },
 
   social: {
-    instagram: import.meta.env.VITE_INSTAGRAM_URL || 'https://instagram.com/rivishastudio',
-    linkedin: import.meta.env.VITE_LINKEDIN_URL || 'https://linkedin.com/company/rivisha-studio',
+    instagram: import.meta.env.VITE_INSTAGRAM_URL || 'https://instagram.com/ravishastudios',
+    linkedin: import.meta.env.VITE_LINKEDIN_URL || 'https://linkedin.com/company/ravisha-studios',
   },
 
   /**
@@ -38,7 +38,7 @@ export const siteConfig = {
 export function getWhatsAppUrl(prefilledMessage?: string): string {
   const baseMessage =
     prefilledMessage ||
-    'Hello Rivisha Studio, I would like to discuss a project for my business.';
+    'Hello Ravisha Studios, I would like to discuss a project for my business.';
 
   if (siteConfig.contact.whatsappLink) {
     try {

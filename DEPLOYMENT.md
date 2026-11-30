@@ -1,4 +1,4 @@
-# Rivisha Studio — Deployment & Launch Checklist
+# Ravisha Studios — Deployment & Launch Checklist
 
 ## 1. Local Development
 ```bash
@@ -15,7 +15,7 @@ npm run preview
 ## 3. Environment Variables
 Copy `.env.example` to `.env.local` (for local testing) or configure these variables in your hosting provider's dashboard (Vercel, Netlify, or Cloudflare Pages):
 
-- `VITE_SITE_URL` — Final production domain (e.g. `https://rivishastudio.com`)
+- `VITE_SITE_URL` — Final production domain (e.g. `https://ravishastudios.com`)
 - `VITE_CONTACT_EMAIL` — Official studio email address
 - `VITE_WHATSAPP_NUMBER` — WhatsApp business number in international digits only (e.g. `919876543210`)
 - `VITE_DISPLAY_PHONE` — Formatted phone display text
@@ -32,7 +32,7 @@ This project includes pre-configured Single Page Application (SPA) fallback rule
 - **Netlify / Cloudflare Pages:** `public/_redirects` is included in the build output.
 
 ## 5. Post-Deploy Domain & SEO Steps
-1. Update `public/sitemap.xml` and `public/robots.txt` if your final domain differs from `https://rivishastudio.com`.
+1. Update `public/sitemap.xml` and `public/robots.txt` if your final domain differs from `https://ravishastudios.com`.
 2. Connect your custom domain and enforce HTTPS.
 3. Submit `sitemap.xml` in Google Search Console.
 4. Test the Contact Form end-to-end once `VITE_CONTACT_FORM_ENDPOINT` is connected.

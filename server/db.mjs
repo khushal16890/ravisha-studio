@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-const defaultDbPath = path.resolve(process.cwd(), 'data', 'rivisha_enquiries.db');
+const defaultDbPath = path.resolve(process.cwd(), 'data', 'ravisha_enquiries.db');
 const dbPath = process.env.DATABASE_PATH
   ? path.resolve(process.cwd(), process.env.DATABASE_PATH)
   : defaultDbPath;

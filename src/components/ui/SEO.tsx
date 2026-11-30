@@ -19,9 +19,9 @@ export function SEO({
   structuredData,
 }: SEOProps) {
   useEffect(() => {
-    const fullTitle = title.includes('Rivisha Studio')
+    const fullTitle = title.includes('Ravisha Studios')
       ? title
-      : `${title} | Rivisha Studio`;
+      : `${title} | Ravisha Studios`;
     const canonicalUrl = `${siteConfig.siteUrl.replace(/\/$/, '')}${path}`;
     const imageUrl = new URL(image, `${siteConfig.siteUrl.replace(/\/$/, '')}/`).toString();
     document.title = fullTitle;
@@ -42,7 +42,7 @@ export function SEO({
     updateMeta('meta[property="og:description"]', 'property', 'og:description', description);
     updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     updateMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
-    updateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Rivisha Studio');
+    updateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Ravisha Studios');
     updateMeta('meta[property="og:image"]', 'property', 'og:image', imageUrl);
     updateMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN');
     updateMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
@@ -58,12 +58,12 @@ export function SEO({
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    let dataScript = document.querySelector('script[data-rivisha-seo]') as HTMLScriptElement | null;
+    let dataScript = document.querySelector('script[data-ravisha-seo]') as HTMLScriptElement | null;
     if (structuredData) {
       if (!dataScript) {
         dataScript = document.createElement('script');
         dataScript.type = 'application/ld+json';
-        dataScript.setAttribute('data-rivisha-seo', 'true');
+        dataScript.setAttribute('data-ravisha-seo', 'true');
         document.head.appendChild(dataScript);
       }
       dataScript.textContent = JSON.stringify(structuredData);

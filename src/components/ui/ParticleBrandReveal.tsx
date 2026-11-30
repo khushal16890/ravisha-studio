@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Particle {
   x: number;
@@ -13,10 +13,11 @@ interface Particle {
   offset: number;
 }
 
-type RevealState = 'ground' | 'gather' | 'hold' | 'fall';
+type RevealState = 'intro' | 'scatter' | 'gather' | 'hold' | 'fall';
 
 export function ParticleBrandReveal() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isIntro, setIsIntro] = useState(true);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -29,24 +30,27 @@ export function ParticleBrandReveal() {
     let width = 0;
     let height = 0;
     let frame = 0;
-    let state: RevealState = prefersReducedMotion ? 'hold' : 'ground';
+    let state: RevealState = 'intro';
     let stateStart = performance.now();
     let targets: Array<{ x: number; y: number }> = [];
     let particles: Particle[] = [];
 
-    const groundWait = 800;
-    const gatherTime = 1100;
-    const holdTime = 5000;
+    const introTime = 1800;
+    const scatterTime = 1800;
+    const gatherTime = 1800;
+    const holdTime = 4500;
     const fallTime = 2200;
 
     const makeTargets = () => {
       const temp = document.createElement('canvas');
       temp.width = width;
       temp.height = height;
+      const targetWidth = temp.width;
+      const targetHeight = temp.height;
       const tempContext = temp.getContext('2d');
       if (!tempContext) return;
 
-      tempContext.fillStyle = '#F7F1E8';
+      tempContext.fillStyle = '#FFFFFF';
       tempContext.textAlign = 'center';
       tempContext.textBaseline = 'middle';
 
@@ -57,13 +61,13 @@ export function ParticleBrandReveal() {
       tempContext.font = `500 ${baseSize * 0.34}px Inter, sans-serif`;
       tempContext.fillText('STUDIOS', width / 2, height / 2 + baseSize * 0.58);
 
-      const pixels = tempContext.getImageData(0, 0, width, height).data;
+      const pixels = tempContext.getImageData(0, 0, targetWidth, targetHeight).data;
       const nextTargets: Array<{ x: number; y: number }> = [];
-      const step = width < 640 ? 6 : 5;
+      const step = targetWidth < 640 ? 6 : 5;
 
-      for (let y = 0; y < height; y += step) {
-        for (let x = 0; x < width; x += step) {
-          if (pixels[(y * width + x) * 4 + 3] > 100) {
+      for (let y = 0; y < targetHeight; y += step) {
+        for (let x = 0; x < targetWidth; x += step) {
+          if (pixels[(y * targetWidth + x) * 4 + 3] > 100) {
             nextTargets.push({ x, y });
           }
         }
@@ -90,12 +94,15 @@ export function ParticleBrandReveal() {
       const count = width < 640 ? 650 : 1000;
       particles = Array.from({ length: count }, (_, index) => {
         const groundX = (index / (count - 1)) * width;
-        const groundY = height - 42;
+        const groundY = height - 86;
+        const target = targets[index % targets.length];
+        const logoX = target?.x ?? width / 2;
+        const logoY = target?.y ?? height / 2;
         return {
-          x: groundX,
-          y: groundY,
-          tx: groundX,
-          ty: groundY,
+          x: logoX,
+          y: logoY,
+          tx: logoX,
+          ty: logoY,
           groundX,
           groundY,
           radius: 0.9 + Math.random() * 1.2,
@@ -105,7 +112,9 @@ export function ParticleBrandReveal() {
         };
       });
 
-      if (state === 'hold') {
+      if (state === 'fall' || state === 'scatter') {
+        groundParticles();
+      } else if (state === 'gather' || state === 'hold' || state === 'intro') {
         particles.forEach((particle, index) => {
           const target = targets[index % targets.length];
           if (target) {
@@ -138,8 +147,9 @@ export function ParticleBrandReveal() {
     const changeState = (nextState: RevealState, time: number) => {
       state = nextState;
       stateStart = time;
+      setIsIntro(nextState === 'intro');
+      if (nextState === 'scatter' || nextState === 'fall') groundParticles();
       if (nextState === 'gather') gatherParticles();
-      if (nextState === 'fall') groundParticles();
     };
 
     const animate = (time: number) => {
@@ -147,10 +157,17 @@ export function ParticleBrandReveal() {
 
       if (!prefersReducedMotion) {
         const elapsed = time - stateStart;
-        if (state === 'ground' && elapsed >= groundWait) changeState('gather', time);
-        if (state === 'gather' && elapsed >= gatherTime) changeState('hold', time);
-        if (state === 'hold' && elapsed >= holdTime) changeState('fall', time);
-        if (state === 'fall' && elapsed >= fallTime) changeState('ground', time);
+        if (state === 'intro' && elapsed >= introTime) {
+          changeState('scatter', time);
+        } else if (state === 'scatter' && elapsed >= scatterTime) {
+          changeState('gather', time);
+        } else if (state === 'gather' && elapsed >= gatherTime) {
+          changeState('hold', time);
+        } else if (state === 'hold' && elapsed >= holdTime) {
+          changeState('fall', time);
+        } else if (state === 'fall' && elapsed >= fallTime) {
+          changeState('gather', time);
+        }
       }
 
       particles.forEach((particle) => {
@@ -165,9 +182,8 @@ export function ParticleBrandReveal() {
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fillStyle = '#D8C4A5';
-        context.globalAlpha = particle.alpha;
-        context.shadowBlur = state === 'hold' ? 8 : 3;
-        context.shadowColor = '#D8C4A5';
+        context.globalAlpha = particle.alpha * (state === 'intro' ? 0 : 1);
+        context.shadowBlur = 0;
         context.fill();
       });
 
@@ -178,7 +194,9 @@ export function ParticleBrandReveal() {
 
     resize();
     stateStart = performance.now();
-    frame = window.requestAnimationFrame(animate);
+    if (!prefersReducedMotion) {
+      frame = window.requestAnimationFrame(animate);
+    }
     window.addEventListener('resize', resize);
 
     return () => {
@@ -188,7 +206,7 @@ export function ParticleBrandReveal() {
   }, []);
 
   return (
-    <div
+    <section
       className="relative h-[480px] sm:h-[520px] lg:h-[560px] w-full overflow-hidden border-b border-[#D8C4A5]/15 bg-[#21140F]"
       aria-label="Ravisha Studios particle brand reveal"
     >
@@ -201,6 +219,19 @@ export function ParticleBrandReveal() {
         aria-hidden="true"
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+      <div
+        className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-700 ${
+          isIntro ? 'opacity-100' : 'opacity-0'
+        }`}
+        aria-hidden="true"
+      >
+        <span className="font-heading text-5xl font-semibold tracking-[0.12em] text-[#F7F1E8] sm:text-7xl">
+          RAVISHA
+        </span>
+        <span className="mt-3 text-xs font-medium tracking-[0.68em] text-[#D8C4A5] sm:text-sm">
+          STUDIOS
+        </span>
+      </div>
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-center">
         <a
           href="#main-content"
@@ -209,6 +240,6 @@ export function ParticleBrandReveal() {
           Let&apos;s create together
         </a>
       </div>
-    </div>
+    </section>
   );
 }

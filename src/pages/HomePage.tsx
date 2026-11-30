@@ -8,6 +8,7 @@ import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { ProjectPreviewVisual } from '../components/ui/ProjectPreviewVisual';
 import { servicesData } from '../data/services';
 import { portfolioProjects } from '../data/portfolio';
+import { ParticleBrandReveal } from '../components/ui/ParticleBrandReveal';
 
 const whyChooseItems = [
   {
@@ -75,6 +76,8 @@ export function HomePage() {
         description="Building Brands. Creating Influence. Driving Growth. Ravisha Studios helps businesses build a strong digital presence through content, marketing, branding, social media and web development."
         path="/"
       />
+
+      <ParticleBrandReveal />
 
       {/* Section 2: Hero Section */}
       <section className="relative bg-[#2A1B17] pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-[#D8C4A5]/15">

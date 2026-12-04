@@ -35,8 +35,8 @@ export function ParticleBrandReveal() {
     let targets: Array<{ x: number; y: number }> = [];
     let particles: Particle[] = [];
 
-    const introTime = 1800;
-    const scatterTime = 1800;
+    const introTime = 100;
+    const scatterTime = 1200;
     const gatherTime = 1800;
     const holdTime = 4500;
     const fallTime = 2200;

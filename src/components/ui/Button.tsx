@@ -38,7 +38,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     'bg-[#D8C4A5] text-[#2A1B17] hover:bg-[#E6D7BF] border border-[#D8C4A5] font-semibold',
   secondary:
-    'bg-[#49372E] text-[#F7F1E8] hover:bg-[#5A473C] border border-[#D8C4A5]/35 font-medium',
+    'bg-[#49372E] text-[#F7F1E8] hover:bg-[#5A473C] border border-[#D8C4A5]/30 font-medium',
   outline:
     'bg-transparent text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] border border-[#F7F1E8]/25 font-medium',
   ghost:
@@ -46,13 +46,13 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-sm rounded-[0.5rem]',
-  md: 'px-6 py-3 text-sm sm:text-[15px] rounded-[0.625rem]',
-  lg: 'px-7 py-3.5 text-[15px] sm:text-base rounded-[0.625rem]',
+  sm: 'h-10 px-4 text-sm rounded-[0.625rem]',
+  md: 'h-11 px-6 text-[15px] rounded-[0.625rem]',
+  lg: 'h-12 px-8 text-base rounded-[0.625rem]',
 };
 
 const baseClasses =
-  'group inline-flex items-center justify-center gap-2 transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(0,0,0,0.65)] active:translate-y-0 active:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C4A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1B17] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none cursor-pointer [&_svg]:transition-transform [&_svg]:duration-300 [&_svg]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&_svg]:translate-x-0.5';
+  'group inline-flex items-center justify-center gap-2 transition-[color,background-color,border-color,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C4A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1B17] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer [&_svg]:transition-transform [&_svg]:duration-250 [&_svg]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&_svg]:translate-x-0.5';
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;

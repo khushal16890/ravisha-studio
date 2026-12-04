@@ -38,9 +38,9 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 border-b ${
+      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 border-b ${
         scrolled
-          ? 'bg-[#2A1B17]/95 backdrop-blur-md border-[#D8C4A5]/20 shadow-[0_12px_32px_-22px_rgba(0,0,0,0.8)]'
+          ? 'bg-[#2A1B17]/95 backdrop-blur-md border-[#D8C4A5]/20'
           : 'bg-[#2A1B17] border-[#F7F1E8]/10'
       }`}
     >
@@ -97,7 +97,7 @@ export function Navbar() {
 
       <div
         id="mobile-navigation"
-        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           mobileOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
         aria-hidden={!mobileOpen}

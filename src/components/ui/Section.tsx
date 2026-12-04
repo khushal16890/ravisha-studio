@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Reveal, TextReveal } from '../motion/Motion';
+import { TextReveal } from '../motion/Motion';
 
 interface SectionProps {
   id?: string;
@@ -15,9 +15,9 @@ const toneClasses = {
 };
 
 const spacingClasses = {
-  compact: 'py-10 sm:py-14',
-  normal: 'py-14 sm:py-20 lg:py-24',
-  generous: 'py-16 sm:py-24 lg:py-28',
+  compact: 'py-12 sm:py-16',
+  normal: 'py-16 sm:py-24',
+  generous: 'py-16 sm:py-24',
 };
 
 export function Section({
@@ -40,7 +40,6 @@ interface SectionHeadingProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
-  motion?: boolean;
 }
 
 export function SectionHeading({
@@ -49,36 +48,26 @@ export function SectionHeading({
   description,
   align = 'left',
   className = '',
-  motion = true,
 }: SectionHeadingProps) {
   const alignment = align === 'center' ? 'text-center mx-auto' : 'text-left';
-  const content = (
-    <>
+
+  return (
+    <div className={`max-w-2xl ${alignment} ${className}`}>
       {eyebrow && (
-        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-          <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
+        <p className="mb-4 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+          <span className="h-px w-4 bg-[#D8C4A5]" aria-hidden="true" />
           {eyebrow}
         </p>
       )}
-      <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#F7F1E8] leading-[1.18]">
+      <h2 className="font-heading text-[1.875rem] sm:text-[2.25rem] lg:text-[2.5rem] font-semibold text-[#F7F1E8] leading-[1.16]">
         {title}
       </h2>
       {description && (
-        <p className="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#CFC2B2]">
+        <p className="mt-4 text-base sm:text-[17px] leading-[1.65] text-[#CFC2B2] max-w-[60ch]">
           {description}
         </p>
       )}
-    </>
-  );
-
-  if (!motion) {
-    return <div className={`max-w-2xl ${alignment} ${className}`}>{content}</div>;
-  }
-
-  return (
-    <Reveal className={`max-w-2xl ${alignment} ${className}`}>
-      {content}
-    </Reveal>
+    </div>
   );
 }
 
@@ -92,19 +81,17 @@ interface PageIntroProps {
 export function PageIntro({ eyebrow, title, description, children }: PageIntroProps) {
   return (
     <div className="max-w-3xl">
-      <Reveal>
-        <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-          <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
-          {eyebrow}
-        </p>
-      </Reveal>
-      <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
+      <p className="mb-4 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+        <span className="h-px w-4 bg-[#D8C4A5]" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h1 className="font-heading text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-semibold text-[#F7F1E8] leading-[1.12]">
         <TextReveal text={title} />
       </h1>
       {description && (
-        <Reveal delay={140}>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">{description}</p>
-        </Reveal>
+        <p className="mt-6 text-base sm:text-lg leading-[1.65] text-[#CFC2B2] max-w-[62ch]">
+          {description}
+        </p>
       )}
       {children}
     </div>

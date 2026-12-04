@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Layers, Lightbulb, Target, Handshake, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/ui/SEO';
 import { Section, SectionHeading } from '../components/ui/Section';
@@ -7,35 +7,35 @@ import { Card } from '../components/ui/Card';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { servicesData } from '../data/services';
 import { ParticleBrandReveal } from '../components/ui/ParticleBrandReveal';
-import { Reveal, Stagger, TextReveal } from '../components/motion/Motion';
+import { Reveal, TextReveal } from '../components/motion/Motion';
 
 const whyChooseItems = [
   {
-    icon: Layers,
+    number: '01',
     title: 'Multiple Services Under One Roof',
     description:
       'Brand identity, content creation, social media, paid marketing and web development aligned under one strategic team.',
   },
   {
-    icon: Lightbulb,
+    number: '02',
     title: 'Creative & Strategic Thinking',
     description:
       'Every visual decision is tied to positioning and commercial clarity—never decoration without purpose.',
   },
   {
-    icon: Sparkles,
+    number: '03',
     title: 'Personalised Solutions',
     description:
       'Tailored scope and creative direction built around your business stage, industry and customer mindset.',
   },
   {
-    icon: Target,
+    number: '04',
     title: 'Business-Focused Execution',
     description:
       'Focused on enquiries, perception and measurable brand traction rather than hollow vanity numbers.',
   },
   {
-    icon: Handshake,
+    number: '05',
     title: 'Long-Term Client Partnerships',
     description:
       'Transparent communication, dependable delivery and continuous refinement as your business scales.',
@@ -74,196 +74,213 @@ export function HomePage() {
         path="/"
       />
 
+      {/* Section 1: Particle Brand Reveal */}
       <ParticleBrandReveal />
 
-      {/* Section 2: Hero Section */}
-      <section className="relative overflow-hidden bg-[#2A1B17] pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-[#D8C4A5]/15">
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+      {/* Section 2: Hero (7:5 Asymmetrical Composition) */}
+      <section className="bg-[#2A1B17] py-16 sm:py-24 border-b border-[#D8C4A5]/15">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
             <div className="lg:col-span-7">
-              <Reveal>
-                <p className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-                  <span className="h-px w-5 sm:w-6 bg-[#D8C4A5]" aria-hidden="true" />
-                  Creative &amp; Digital Growth Agency
-                </p>
-              </Reveal>
+              <p className="mb-4 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+                <span className="h-px w-4 bg-[#D8C4A5]" aria-hidden="true" />
+                Creative &amp; Digital Growth Agency
+              </p>
 
-              <h1 className="font-heading text-[2rem] sm:text-5xl lg:text-[3.5rem] font-semibold text-[#F7F1E8] leading-[1.13]">
+              <h1 className="font-heading text-[2.25rem] sm:text-[3.25rem] lg:text-[3.75rem] font-semibold text-[#F7F1E8] leading-[1.08]">
                 <TextReveal
                   text="Building Brands. Creating Influence. Driving Growth."
                   accentWords={['Brands.', 'Influence.', 'Growth.']}
                 />
               </h1>
 
-              <Reveal delay={160}>
-                <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg text-[#CFC2B2] leading-relaxed max-w-xl">
-                  We help businesses build a strong digital presence through creative content,
-                  strategic marketing, brand management and digital solutions.
-                </p>
-              </Reveal>
+              <p className="mt-6 text-base sm:text-[18px] text-[#CFC2B2] leading-[1.65] max-w-[54ch]">
+                We help businesses build a strong digital presence through creative content,
+                strategic marketing, brand management and digital solutions.
+              </p>
 
-              <Reveal delay={260}>
-                <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-                  <Button to="/services" variant="primary" size="lg" className="w-full sm:w-auto">
-                    Explore Our Services
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                  <Button to="/contact" variant="outline" size="lg" className="w-full sm:w-auto">
-                    Let&apos;s Discuss Your Project
-                  </Button>
-                </div>
-              </Reveal>
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <Button to="/services" variant="primary" size="lg" className="w-full sm:w-auto">
+                  Explore Our Services
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+                <Button
+                  to="/contact"
+                  variant="outline"
+                  size="md"
+                  className="w-full sm:w-auto border-[#F7F1E8]/20 text-[#CFC2B2] hover:text-[#F7F1E8]"
+                >
+                  Let&apos;s Discuss Your Project
+                </Button>
+              </div>
             </div>
 
-            {/* Creative Editorial Composition */}
-            <Reveal className="lg:col-span-5" delay={120}>
-              <div className="relative rounded-[1rem] bg-[#49372E] border border-[#D8C4A5]/30 p-5 sm:p-7 lg:p-8">
-                <div className="flex items-center justify-between border-b border-[#F7F1E8]/12 pb-4">
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+            {/* Subordinate Integrated Growth Model */}
+            <div className="lg:col-span-5">
+              <div className="rounded-[0.75rem] bg-[#21140F]/75 border border-[#D8C4A5]/18 p-6">
+                <div className="flex items-center justify-between border-b border-[#F7F1E8]/10 pb-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
                     Integrated Growth Model
                   </span>
                   <span className="text-xs text-[#CFC2B2]">05 Core Pillars</span>
                 </div>
 
-                <Stagger className="mt-6 space-y-4" step={60}>
+                <div className="mt-4 divide-y divide-[#F7F1E8]/10">
                   {servicesData.map((service, index) => (
                     <Link
                       key={service.slug}
                       to={`/services/${service.slug}`}
-                      className="group flex items-center justify-between rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/8 hover:border-[#D8C4A5]/50 hover:bg-[#2A1B17] px-4 py-3.5 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5"
+                      className="group flex items-center justify-between py-3.5 transition-colors hover:text-[#D8C4A5]"
                     >
-                      <div className="flex items-center gap-3.5">
-                        <span className="text-xs font-medium text-[#D8C4A5]/80 tabular-nums">
+                      <div className="flex items-center gap-4">
+                        <span className="text-xs font-medium text-[#D8C4A5]/75 tabular-nums">
                           0{index + 1}
                         </span>
-                        <span className="text-sm sm:text-[15px] font-medium text-[#F7F1E8] group-hover:text-[#D8C4A5] transition-colors">
+                        <span className="text-[15px] font-medium text-[#F7F1E8] group-hover:text-[#D8C4A5] transition-colors duration-250">
                           {service.name}
                         </span>
                       </div>
                       <ArrowRight
-                        className="h-4 w-4 text-[#CFC2B2] group-hover:text-[#D8C4A5] transition-[color,transform] duration-300 group-hover:translate-x-1"
+                        className="h-4 w-4 text-[#CFC2B2] group-hover:text-[#D8C4A5] transition-transform duration-250 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
                   ))}
-                </Stagger>
+                </div>
 
-                <div className="mt-6 pt-4 border-t border-[#F7F1E8]/12 flex items-center justify-between text-xs text-[#CFC2B2]">
+                <div className="mt-4 pt-4 border-t border-[#F7F1E8]/10 flex items-center justify-between text-xs text-[#CFC2B2]">
                   <span>Strategy · Design · Execution</span>
                   <span className="text-[#D8C4A5] font-medium">Ravisha Studios</span>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Introduction */}
+      {/* Section 3: Introduction (5:7 Asymmetrical Editorial Layout) */}
       <Section tone="secondary" spacing="normal">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Who We Are"
               title="More Than Just a Digital Agency"
             />
           </div>
-          <div className="lg:col-span-7 space-y-5 text-base sm:text-[17px] leading-relaxed text-[#CFC2B2]">
-            <Reveal>
-              <p className="text-[#F7F1E8]">
-                Ravisha Studios combines creativity, marketing and technology to help businesses build
-                recognisable brands and grow online with confidence.
-              </p>
-            </Reveal>
-            <Reveal delay={90}>
-              <p>
-                Too often, businesses are forced to coordinate separate freelancers for branding,
-                social media, paid ads and web development—resulting in disconnected messaging and
-                wasted momentum. We bring every discipline together under one thoughtful strategy so
-                your visual identity, campaigns and website work seamlessly as one system.
-              </p>
-            </Reveal>
-            <Reveal delay={160}>
-              <div className="pt-2">
+          <div className="lg:col-span-7 space-y-6 text-base sm:text-[17px] leading-[1.7] text-[#CFC2B2] max-w-[60ch]">
+            <p className="text-[#F7F1E8]">
+              Ravisha Studios combines creativity, marketing and technology to help businesses build
+              recognisable brands and grow online with confidence.
+            </p>
+            <p>
+              Too often, businesses are forced to coordinate separate freelancers for branding,
+              social media, paid ads and web development—resulting in disconnected messaging and
+              wasted momentum. We bring every discipline together under one thoughtful strategy so
+              your visual identity, campaigns and website work seamlessly as one system.
+            </p>
+            <div className="pt-2">
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors duration-250"
               >
                 Read our story &amp; approach
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-250 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
-              </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </Section>
 
-      {/* Section 4: Services Overview */}
-      <Section tone="primary" spacing="generous">
+      {/* Section 4: Services Overview (3-Column Structured Grid, First Card Dominant col-span-2) */}
+      <Section tone="primary" spacing="normal">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <SectionHeading
             eyebrow="What We Do"
             title="Five Disciplines Built for Digital Growth"
             description="Every service is structured around clear positioning, consistent craft and tangible business impact."
           />
-          <Button to="/services" variant="outline" size="sm" className="self-start md:self-auto">
+          <Button to="/services" variant="outline" size="sm" className="self-start md:self-auto shrink-0">
             View All Services
           </Button>
         </div>
 
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicesData.map((service) => (
-            <Card key={service.slug} interactive className="flex flex-col justify-between">
-              <div>
-                <div className="icon-well mb-5 inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
-                  <ServiceIcon name={service.iconName} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {servicesData.map((service, index) => {
+            const isPrimary = index === 0;
+            return (
+              <Card
+                key={service.slug}
+                interactive
+                className={`flex flex-col justify-between ${
+                  isPrimary ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/25">
+                      <ServiceIcon name={service.iconName} />
+                    </div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D8C4A5]/80 tabular-nums">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading text-[1.375rem] sm:text-[1.625rem] font-semibold text-[#F7F1E8] leading-snug">
+                    {service.name}
+                  </h3>
+                  <p
+                    className={`mt-3 text-sm sm:text-[15px] leading-[1.65] text-[#CFC2B2] ${
+                      isPrimary ? 'max-w-[54ch]' : ''
+                    }`}
+                  >
+                    {isPrimary ? service.whatItMeans : service.shortDescription}
+                  </p>
                 </div>
-                <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#F7F1E8]">
-                  {service.name}
-                </h3>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#CFC2B2]">
-                  {service.shortDescription}
-                </p>
-              </div>
 
-              <div className="mt-6 pt-4 border-t border-[#F7F1E8]/10">
-                <Link
-                  to={`/services/${service.slug}`}
-                  className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
-                >
-                  Learn More
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
-                </Link>
-              </div>
-            </Card>
-          ))}
+                <div className="mt-6 pt-4 border-t border-[#F7F1E8]/10">
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors duration-250"
+                  >
+                    Learn More
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-250 group-hover/link:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
 
-          {/* Direct Consultation Card to balance the 6-slot grid cleanly */}
-          <Card tone="elevated" className="flex flex-col justify-between border-[#D8C4A5]/35">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
-                Tailored Scope
-              </p>
-              <h3 className="mt-3 font-heading text-xl sm:text-2xl font-semibold text-[#F7F1E8]">
-                Not Sure Where to Start?
-              </h3>
-              <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#CFC2B2]">
-                Tell us your current goals and challenges. We will recommend the right mix of
-                branding, content, marketing or web development.
-              </p>
-            </div>
-            <div className="mt-6">
-              <Button to="/contact" variant="primary" size="sm" className="w-full">
-                Book a Discovery Chat
-              </Button>
-            </div>
-            </Card>
-        </Stagger>
+        {/* Visually Distinct Consultation Strip */}
+        <div className="mt-8 rounded-[0.75rem] bg-[#49372E] border border-[#D8C4A5]/30 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+              Tailored Scope
+            </p>
+            <h3 className="mt-2 font-heading text-[1.375rem] sm:text-[1.625rem] font-semibold text-[#F7F1E8]">
+              Not Sure Where to Start?
+            </h3>
+            <p className="mt-2 text-sm sm:text-[15px] leading-[1.65] text-[#CFC2B2]">
+              Tell us your current goals and challenges. We will recommend the right mix of
+              branding, content, marketing or web development.
+            </p>
+          </div>
+          <Button to="/contact" variant="primary" size="md" className="w-full md:w-auto shrink-0">
+            Book a Discovery Chat
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </div>
       </Section>
 
-      {/* Section 5: Why Ravisha Studios? */}
+      {/* Section 5: Why Ravisha Studios? (Numbered Editorial List) */}
       <Section tone="secondary" spacing="normal">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Why Ravisha Studios?"
@@ -272,96 +289,82 @@ export function HomePage() {
             />
           </div>
 
-          <Stagger className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {whyChooseItems.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  staggerClassName={idx === whyChooseItems.length - 1 ? 'sm:col-span-2' : undefined}
-                  className="group h-full rounded-[0.875rem] bg-[#2A1B17] border border-[#D8C4A5]/18 p-5 transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#D8C4A5]/40"
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div className="icon-well mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.5rem] bg-[#49372E] border border-[#D8C4A5]/25">
-                      <Icon className="h-4 w-4 text-[#D8C4A5]" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-lg font-semibold text-[#F7F1E8]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#CFC2B2]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
+          <ol className="lg:col-span-7 border-t border-[#F7F1E8]/12 divide-y divide-[#F7F1E8]/12">
+            {whyChooseItems.map((item) => (
+              <li
+                key={item.number}
+                className="py-6 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+              >
+                <span className="sm:col-span-2 font-heading text-lg font-semibold text-[#D8C4A5] tabular-nums">
+                  {item.number}
+                </span>
+                <div className="sm:col-span-10">
+                  <h3 className="font-heading text-[1.375rem] sm:text-[1.5rem] font-semibold text-[#F7F1E8] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm sm:text-[15px] leading-[1.65] text-[#CFC2B2] max-w-[56ch]">
+                    {item.description}
+                  </p>
                 </div>
-              );
-            })}
-          </Stagger>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
-      {/* Section 6: Our Process */}
+      {/* Section 6: Our Process (Connected Horizontal Sequence on Desktop) */}
       <Section tone="primary" spacing="normal">
         <SectionHeading
           eyebrow="How We Work"
           title="Our Four-Step Process"
           description="Structured collaboration from initial discovery through ongoing performance optimisation."
           align="center"
-          className="mb-14"
+          className="mb-12 sm:mb-16"
         />
 
-        <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {processSteps.map((step) => (
-            <Card key={step.number} className="relative flex flex-col justify-between">
-              <div>
-                <span className="font-heading text-3xl font-semibold text-[#D8C4A5]">
-                  {step.number}
-                </span>
-                <h3 className="mt-4 font-heading text-xl font-semibold text-[#F7F1E8]">
+        <div className="relative">
+          <div
+            className="hidden lg:block absolute top-5 left-0 right-0 h-px bg-[#D8C4A5]/25"
+            aria-hidden="true"
+          />
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {processSteps.map((step) => (
+              <li key={step.number} className="relative flex flex-col">
+                <div className="relative z-10 inline-flex items-center gap-3 self-start bg-[#2A1B17] pr-4">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D8C4A5]/45 bg-[#21140F] font-heading text-sm font-semibold text-[#D8C4A5] tabular-nums">
+                    {step.number}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-[1.375rem] sm:text-[1.5rem] font-semibold text-[#F7F1E8]">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#CFC2B2]">
+                <p className="mt-2 text-sm sm:text-[15px] leading-[1.65] text-[#CFC2B2]">
                   {step.description}
                 </p>
-              </div>
-              <div className="mt-6 flex items-center gap-2 text-xs text-[#D8C4A5]/80">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Aligned to client goals</span>
-              </div>
-            </Card>
-          ))}
-        </Stagger>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
-      {/* Section 7: Final CTA */}
-      <Section tone="secondary" spacing="generous">
-        <div className="rounded-[1.25rem] bg-[#49372E] border border-[#D8C4A5]/35 px-6 py-12 sm:px-12 sm:py-16 text-center">
-          <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-              Start Your Journey
-            </p>
-          </Reveal>
-          <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F7F1E8]">
-            <TextReveal text="Ready to Build Something Great?" />
-          </h2>
-          <Reveal delay={100}>
-            <p className="mt-4 mx-auto max-w-xl text-base sm:text-lg text-[#CFC2B2]">
+      {/* Section 7: Final CTA (One Dominant Heading, One Primary Action) */}
+      <Section tone="secondary" spacing="normal">
+        <Reveal>
+          <div className="rounded-[1rem] bg-[#49372E] border border-[#D8C4A5]/30 px-6 py-16 sm:px-12 sm:py-24 text-center">
+            <h2 className="font-heading text-[1.875rem] sm:text-[2.5rem] lg:text-[2.75rem] font-semibold text-[#F7F1E8] leading-[1.15]">
+              Ready to Build Something Great?
+            </h2>
+            <p className="mt-4 mx-auto max-w-xl text-base sm:text-[17px] leading-[1.65] text-[#CFC2B2]">
               Let&apos;s discuss how Ravisha Studios can help your business grow.
             </p>
-          </Reveal>
-          <Reveal delay={180}>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button to="/contact" variant="primary" size="lg">
-              Start a Project
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button to="/services" variant="outline" size="lg">
-              Review Services
-            </Button>
+            <div className="mt-8 flex justify-center">
+              <Button to="/contact" variant="primary" size="lg">
+                Start a Project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
-          </Reveal>
-        </div>
+        </Reveal>
       </Section>
     </>
   );

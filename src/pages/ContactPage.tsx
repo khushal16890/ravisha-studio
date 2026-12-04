@@ -207,7 +207,7 @@ export function ContactPage() {
     }`;
 
   const inputBaseClass =
-    'w-full rounded-[0.5rem] bg-[#2A1B17] border px-3.5 sm:px-4 py-3 text-sm text-[#F7F1E8] placeholder:text-[#CFC2B2]/60 focus:outline-none focus:ring-2 focus:ring-[#D8C4A5] transition-colors';
+    'w-full rounded-[0.625rem] bg-[#2A1B17] border px-4 py-3 text-sm text-[#F7F1E8] placeholder:text-[#CFC2B2]/60 focus:outline-none focus:ring-2 focus:ring-[#D8C4A5] transition-colors duration-250';
 
   return (
     <>
@@ -220,14 +220,14 @@ export function ContactPage() {
       {/* Page Header */}
       <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
         <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
+          <p className="mb-4 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+            <span className="h-px w-4 bg-[#D8C4A5]" aria-hidden="true" />
             Contact &amp; Enquiries
           </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
+          <h1 className="font-heading text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-semibold text-[#F7F1E8] leading-[1.12]">
             Let&apos;s Discuss Your Brand &amp; Growth Goals
           </h1>
-          <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg leading-relaxed text-[#CFC2B2]">
+          <p className="mt-6 text-base sm:text-lg leading-[1.65] text-[#CFC2B2] max-w-[60ch]">
             Share a few details about your business and what you want to achieve. We review every
             enquiry personally and respond with clear next steps.
           </p>
@@ -236,18 +236,18 @@ export function ContactPage() {
 
       {/* Form & Direct Channels */}
       <Section tone="secondary" spacing="normal">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Contact Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Contact Form (Visually Dominant) */}
           <div className="lg:col-span-7">
-            <Card className="p-5 sm:p-8 lg:p-9">
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#F7F1E8]">
+            <div className="rounded-[0.75rem] bg-[#2A1B17] border border-[#D8C4A5]/25 p-6 sm:p-8">
+              <h2 className="font-heading text-[1.625rem] sm:text-[2rem] font-semibold text-[#F7F1E8]">
                 Project Enquiry Form
               </h2>
               <p className="mt-2 text-sm text-[#CFC2B2]">
                 Fields marked with <span className="text-[#D8C4A5]">*</span> are required.
               </p>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-6 sm:mt-7 space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
                 {/* Honeypot */}
                 <div className="hidden" aria-hidden="true">
                   <label htmlFor="website">Website</label>
@@ -262,7 +262,13 @@ export function ContactPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {/* Logical Group 1: Contact Details */}
+                <fieldset className="space-y-4">
+                  <legend className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C4A5] pb-2 border-b border-[#F7F1E8]/10 w-full">
+                    Your Contact Details
+                  </legend>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div>
                     <label
                       htmlFor="name"
@@ -316,7 +322,7 @@ export function ContactPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="email"
@@ -369,8 +375,15 @@ export function ContactPage() {
                     )}
                   </div>
                 </div>
+                </fieldset>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {/* Logical Group 2: Project Scope */}
+                <fieldset className="space-y-4">
+                  <legend className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C4A5] pb-2 border-b border-[#F7F1E8]/10 w-full">
+                    Project Scope
+                  </legend>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div>
                     <label
                       htmlFor="service"
@@ -457,6 +470,7 @@ export function ContactPage() {
                     <p className="mt-1.5 text-xs text-red-300">{errors.description}</p>
                   )}
                 </div>
+                </fieldset>
 
                 {/* Submission Feedback (Never shows success on failure) */}
                 {status === 'success' && (
@@ -526,19 +540,19 @@ export function ContactPage() {
                   </Button>
                 </div>
               </form>
-            </Card>
+            </div>
           </div>
 
-          {/* Direct Contact & Consultation */}
+          {/* Direct Contact & Consultation (Secondary Information) */}
           <div className="lg:col-span-5 space-y-6">
-            <Card tone="elevated" className="border-[#D8C4A5]/30 p-5 sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
+            <Card className="p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
                 Direct Enquiry
               </p>
-              <h2 className="mt-2 font-heading text-2xl font-semibold text-[#F7F1E8]">
+              <h2 className="mt-2 font-heading text-[1.375rem] font-semibold text-[#F7F1E8]">
                 Prefer a Quick Conversation?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#CFC2B2]">
+              <p className="mt-3 text-sm leading-[1.65] text-[#CFC2B2]">
                 Reach out directly on WhatsApp or email to book a discovery consultation and talk
                 through your requirements.
               </p>
@@ -548,11 +562,11 @@ export function ContactPage() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                   className="w-full"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-[#D8C4A5]" aria-hidden="true" />
                   Chat on WhatsApp (+91 9088559797)
                 </Button>
 

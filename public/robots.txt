@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# AI / LLM Crawl Guides
+Allow: /llms.txt
+Allow: /lll.txt
+
 Sitemap: https://ravishastudios.com/sitemap.xml

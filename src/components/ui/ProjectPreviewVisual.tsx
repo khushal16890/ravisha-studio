@@ -1,4 +1,5 @@
 import type { PortfolioProject } from '../../data/portfolio';
+import { useInView } from '../motion/Motion';
 
 interface ProjectPreviewVisualProps {
   project: PortfolioProject;
@@ -11,14 +12,17 @@ interface ProjectPreviewVisualProps {
  */
 export function ProjectPreviewVisual({ project, className = '' }: ProjectPreviewVisualProps) {
   const { visualPalette, category, industry } = project;
+  const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
     <div
+      ref={ref}
       role="img"
       aria-label={project.altText}
       style={{ backgroundColor: visualPalette.bg }}
-      className={`relative overflow-hidden rounded-[0.625rem] border border-[#D8C4A5]/25 aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between ${className}`}
+      className={`media-reveal relative overflow-hidden rounded-[0.625rem] border border-[#D8C4A5]/25 aspect-[16/10] ${inView ? 'is-in' : ''} ${className}`}
     >
+      <div className="media-zoom relative flex h-full flex-col justify-between p-5 sm:p-6">
       {/* Subtle geometric frame lines */}
       <div
         className="pointer-events-none absolute inset-3 rounded-[0.375rem] border border-[#F7F1E8]/8"
@@ -47,6 +51,7 @@ export function ProjectPreviewVisual({ project, className = '' }: ProjectPreview
           <span className="h-1.5 w-6 rounded-full bg-[#D8C4A5]/80" />
           <span className="h-1.5 w-2 rounded-full bg-[#F7F1E8]/25" />
         </div>
+      </div>
       </div>
     </div>
   );

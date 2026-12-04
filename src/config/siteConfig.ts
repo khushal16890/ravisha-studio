@@ -21,7 +21,7 @@ export const siteConfig = {
       { display: '+91 9088559797', href: 'tel:+919088559797', label: 'Primary & WhatsApp' },
       { display: '+91 8100553162', href: 'tel:+918100553162', label: 'Secondary' },
     ],
-    location: import.meta.env.VITE_STUDIO_LOCATION || 'India · Working Worldwide',
+    location: import.meta.env.VITE_STUDIO_LOCATION || 'Kolkata, India · Serving Clients Worldwide',
   },
 
   social: {

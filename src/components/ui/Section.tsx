@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Reveal, TextReveal } from '../motion/Motion';
 
 interface SectionProps {
   id?: string;
@@ -39,6 +40,7 @@ interface SectionHeadingProps {
   description?: string;
   align?: 'left' | 'center';
   className?: string;
+  motion?: boolean;
 }
 
 export function SectionHeading({
@@ -47,11 +49,11 @@ export function SectionHeading({
   description,
   align = 'left',
   className = '',
+  motion = true,
 }: SectionHeadingProps) {
   const alignment = align === 'center' ? 'text-center mx-auto' : 'text-left';
-
-  return (
-    <div className={`max-w-2xl ${alignment} ${className}`}>
+  const content = (
+    <>
       {eyebrow && (
         <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
           <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
@@ -66,6 +68,45 @@ export function SectionHeading({
           {description}
         </p>
       )}
+    </>
+  );
+
+  if (!motion) {
+    return <div className={`max-w-2xl ${alignment} ${className}`}>{content}</div>;
+  }
+
+  return (
+    <Reveal className={`max-w-2xl ${alignment} ${className}`}>
+      {content}
+    </Reveal>
+  );
+}
+
+interface PageIntroProps {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  children?: ReactNode;
+}
+
+export function PageIntro({ eyebrow, title, description, children }: PageIntroProps) {
+  return (
+    <div className="max-w-3xl">
+      <Reveal>
+        <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+          <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
+          {eyebrow}
+        </p>
+      </Reveal>
+      <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
+        <TextReveal text={title} />
+      </h1>
+      {description && (
+        <Reveal delay={140}>
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">{description}</p>
+        </Reveal>
+      )}
+      {children}
     </div>
   );
 }

@@ -3,12 +3,12 @@ import { Mail, Phone, ArrowUpRight, Instagram, Linkedin } from 'lucide-react';
 import { Wordmark } from '../ui/Wordmark';
 import { servicesData } from '../../data/services';
 import { siteConfig, getWhatsAppUrl } from '../../config/siteConfig';
+import { Reveal } from '../motion/Motion';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Our Work', to: '/portfolio' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -20,7 +20,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 lg:gap-8">
           {/* Brand Summary */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
+          <Reveal className="sm:col-span-2 lg:col-span-4 space-y-4">
             <Wordmark />
             <p className="text-sm leading-relaxed max-w-sm text-[#CFC2B2]">
               Ravisha Studios is a creative and digital growth agency helping businesses build
@@ -33,7 +33,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ravisha Studios on Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] border border-[#D8C4A5]/25 text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] border border-[#D8C4A5]/25 text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] hover:-translate-y-0.5 transition-[color,border-color,transform] duration-300"
               >
                 <Instagram className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -42,15 +42,15 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ravisha Studios on LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] border border-[#D8C4A5]/25 text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] transition-colors"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] border border-[#D8C4A5]/25 text-[#F7F1E8] hover:border-[#D8C4A5] hover:text-[#D8C4A5] hover:-translate-y-0.5 transition-[color,border-color,transform] duration-300"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Navigation */}
-          <div className="lg:col-span-2 space-y-3.5">
+          <Reveal delay={80} className="lg:col-span-2 space-y-3.5">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Navigation
             </h3>
@@ -59,17 +59,17 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-[#CFC2B2] hover:text-[#F7F1E8] transition-colors"
+                    className="footer-link text-[#CFC2B2] hover:text-[#F7F1E8]"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Services */}
-          <div className="lg:col-span-3 space-y-3.5">
+          <Reveal delay={140} className="lg:col-span-3 space-y-3.5">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Services
             </h3>
@@ -78,17 +78,17 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     to={`/services/${service.slug}`}
-                    className="text-[#CFC2B2] hover:text-[#F7F1E8] transition-colors"
+                    className="footer-link text-[#CFC2B2] hover:text-[#F7F1E8]"
                   >
                     {service.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Contact */}
-          <div className="sm:col-span-2 lg:col-span-3 space-y-3.5">
+          <Reveal delay={200} className="sm:col-span-2 lg:col-span-3 space-y-3.5">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Get in Touch
             </h3>
@@ -126,7 +126,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-12 pt-6 border-t border-[#F7F1E8]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#CFC2B2] text-center sm:text-left">

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, Info } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
-import { Section, SectionHeading } from '../components/ui/Section';
+import { PageIntro, Section, SectionHeading } from '../components/ui/Section';
+import { Reveal } from '../components/motion/Motion';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { ProjectPreviewVisual } from '../components/ui/ProjectPreviewVisual';
@@ -32,22 +33,15 @@ export function PortfolioPage() {
       />
 
       <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
-        <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
-            Our Work
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
-            Creative Directions &amp; Strategic Concepts
-          </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">
-            Explore how we structure social creatives, content direction, brand identities, paid
-            campaigns and responsive websites across industries.
-          </p>
-        </div>
+        <PageIntro
+          eyebrow="Our Work"
+          title="Creative Directions & Strategic Concepts"
+          description="Explore how we structure social creatives, content direction, brand identities, paid campaigns and responsive websites across industries."
+        />
 
         {/* Transparent Concept Project Notice */}
-        <div className="mt-8 rounded-[0.75rem] bg-[#49372E] border border-[#D8C4A5]/30 px-5 py-4 flex items-start gap-3 max-w-3xl">
+        <Reveal className="mt-8 max-w-3xl" delay={180}>
+        <div className="rounded-[0.75rem] bg-[#49372E] border border-[#D8C4A5]/30 px-5 py-4 flex items-start gap-3">
           <Info className="h-5 w-5 text-[#D8C4A5] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-xs sm:text-sm leading-relaxed text-[#F7F1E8]/90">
             <strong className="text-[#D8C4A5] font-semibold">Transparency Note:</strong>{' '}
@@ -56,6 +50,7 @@ export function PortfolioPage() {
             Completed client case studies will be clearly distinguished as they are published.
           </p>
         </div>
+        </Reveal>
       </Section>
 
       <Section tone="secondary" spacing="normal">

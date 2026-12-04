@@ -1,6 +1,7 @@
 import { ArrowRight, Compass, Layers, Target, ShieldCheck } from 'lucide-react';
 import { SEO } from '../components/ui/SEO';
-import { Section, SectionHeading } from '../components/ui/Section';
+import { PageIntro, Section, SectionHeading } from '../components/ui/Section';
+import { Reveal, Stagger } from '../components/motion/Motion';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 
@@ -50,19 +51,11 @@ export function AboutPage() {
 
       {/* Hero Header */}
       <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
-        <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
-            About Ravisha Studios
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
-            Creative Thinking. Strategic Execution. Meaningful Growth.
-          </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">
-            Ravisha Studios is a creative and digital growth agency built to help modern
-            businesses present themselves with clarity, consistency and authority online.
-          </p>
-        </div>
+        <PageIntro
+          eyebrow="About Ravisha Studios"
+          title="Creative Thinking. Strategic Execution. Meaningful Growth."
+          description="Ravisha Studios is a creative and digital growth agency built to help modern businesses present themselves with clarity, consistency and authority online."
+        />
       </Section>
 
       {/* Introduction & Why Started */}
@@ -73,17 +66,21 @@ export function AboutPage() {
               eyebrow="Our Story"
               title="Why Ravisha Studios Was Started"
             />
-            <p className="text-base leading-relaxed text-[#CFC2B2]">
-              Many ambitious businesses know they need a stronger digital presence, yet end up
-              managing disconnected vendors—one person for graphics, another for ads, and a third
-              for their website. The result is often mixed messaging, inconsistent visuals and slow
-              progress.
-            </p>
-            <p className="text-base leading-relaxed text-[#CFC2B2]">
-              Ravisha Studios was established to bridge that gap: bringing brand management,
-              content creation, social media, performance marketing and website development into one
-              focused studio where every piece serves the same growth objective.
-            </p>
+            <Reveal>
+              <p className="text-base leading-relaxed text-[#CFC2B2]">
+                Many ambitious businesses know they need a stronger digital presence, yet end up
+                managing disconnected vendors—one person for graphics, another for ads, and a third
+                for their website. The result is often mixed messaging, inconsistent visuals and slow
+                progress.
+              </p>
+            </Reveal>
+            <Reveal delay={90}>
+              <p className="text-base leading-relaxed text-[#CFC2B2]">
+                Ravisha Studios was established to bridge that gap: bringing brand management,
+                content creation, social media, performance marketing and website development into one
+                focused studio where every piece serves the same growth objective.
+              </p>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-6 space-y-5">
@@ -91,22 +88,26 @@ export function AboutPage() {
               eyebrow="Our Approach"
               title="How We Approach Branding & Marketing"
             />
-            <p className="text-base leading-relaxed text-[#CFC2B2]">
-              We believe digital branding and performance marketing are not separate worlds. Strong
-              brand identity lowers acquisition costs because prospects trust what they see; smart
-              marketing ensures that brand reaches the right decision-makers.
-            </p>
-            <p className="text-base leading-relaxed text-[#CFC2B2]">
-              From refining how your brand sounds to structuring high-converting landing pages and
-              ad funnels, our approach balances editorial taste with disciplined execution.
-            </p>
+            <Reveal>
+              <p className="text-base leading-relaxed text-[#CFC2B2]">
+                We believe digital branding and performance marketing are not separate worlds. Strong
+                brand identity lowers acquisition costs because prospects trust what they see; smart
+                marketing ensures that brand reaches the right decision-makers.
+              </p>
+            </Reveal>
+            <Reveal delay={90}>
+              <p className="text-base leading-relaxed text-[#CFC2B2]">
+                From refining how your brand sounds to structuring high-converting landing pages and
+                ad funnels, our approach balances editorial taste with disciplined execution.
+              </p>
+            </Reveal>
           </div>
         </div>
       </Section>
 
       {/* Mission & Vision */}
       <Section tone="primary" spacing="normal">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card tone="elevated" className="border-[#D8C4A5]/30">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
               Our Mission
@@ -133,7 +134,7 @@ export function AboutPage() {
               but for steady, strategic brand building that compounds year after year.
             </p>
           </Card>
-        </div>
+        </Stagger>
       </Section>
 
       {/* Working Philosophy */}
@@ -144,12 +145,12 @@ export function AboutPage() {
           className="mb-12"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {philosophyPillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
               <Card key={pillar.title}>
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
+                <div className="icon-well mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[0.5rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
                   <Icon className="h-5 w-5 text-[#D8C4A5]" aria-hidden="true" />
                 </div>
                 <h3 className="font-heading text-xl font-semibold text-[#F7F1E8]">
@@ -161,7 +162,7 @@ export function AboutPage() {
               </Card>
             );
           })}
-        </div>
+        </Stagger>
       </Section>
 
       {/* Why Businesses Choose Us */}
@@ -181,22 +182,20 @@ export function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <ul className="space-y-4">
+            <Stagger className="lg:col-span-7 space-y-4">
                 {reasonsToChoose.map((reason) => (
-                  <li
+                  <div
                     key={reason}
-                    className="flex items-start gap-3.5 rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/10 px-4 py-3.5 text-sm sm:text-[15px] text-[#F7F1E8]"
+                    className="flex items-start gap-3.5 rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/10 px-4 py-3.5 text-sm sm:text-[15px] text-[#F7F1E8] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#D8C4A5]/35"
                   >
                     <span
                       className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D8C4A5]"
                       aria-hidden="true"
                     />
                     <span>{reason}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
-            </div>
+            </Stagger>
           </div>
         </div>
       </Section>

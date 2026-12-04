@@ -362,8 +362,8 @@ export function ServiceDetailPage() {
               Enquire for {service.name}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <Button to="/portfolio" variant="outline" size="lg">
-              View Portfolio Concepts
+            <Button to="/services" variant="outline" size="lg">
+              View All Services
             </Button>
           </div>
         </div>

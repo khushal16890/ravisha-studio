@@ -5,10 +5,9 @@ import { Section, SectionHeading } from '../components/ui/Section';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
-import { ProjectPreviewVisual } from '../components/ui/ProjectPreviewVisual';
 import { servicesData } from '../data/services';
-import { portfolioProjects } from '../data/portfolio';
 import { ParticleBrandReveal } from '../components/ui/ParticleBrandReveal';
+import { Reveal, Stagger, TextReveal } from '../components/motion/Motion';
 
 const whyChooseItems = [
   {
@@ -67,8 +66,6 @@ const processSteps = [
 ];
 
 export function HomePage() {
-  const featuredProjects = portfolioProjects.slice(0, 4);
-
   return (
     <>
       <SEO
@@ -80,39 +77,47 @@ export function HomePage() {
       <ParticleBrandReveal />
 
       {/* Section 2: Hero Section */}
-      <section className="relative bg-[#2A1B17] pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-[#D8C4A5]/15">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#2A1B17] pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-[#D8C4A5]/15">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-            <div className="lg:col-span-7 animate-fade-up">
-              <p className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-                <span className="h-px w-5 sm:w-6 bg-[#D8C4A5]" aria-hidden="true" />
-                Creative &amp; Digital Growth Agency
-              </p>
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="mb-4 sm:mb-5 inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+                  <span className="h-px w-5 sm:w-6 bg-[#D8C4A5]" aria-hidden="true" />
+                  Creative &amp; Digital Growth Agency
+                </p>
+              </Reveal>
 
               <h1 className="font-heading text-[2rem] sm:text-5xl lg:text-[3.5rem] font-semibold text-[#F7F1E8] leading-[1.13]">
-                Building <span className="text-[#D8C4A5]">Brands</span>. Creating{' '}
-                <span className="text-[#D8C4A5]">Influence</span>. Driving{' '}
-                <span className="text-[#D8C4A5]">Growth</span>.
+                <TextReveal
+                  text="Building Brands. Creating Influence. Driving Growth."
+                  accentWords={['Brands.', 'Influence.', 'Growth.']}
+                />
               </h1>
 
-              <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg text-[#CFC2B2] leading-relaxed max-w-xl">
-                We help businesses build a strong digital presence through creative content,
-                strategic marketing, brand management and digital solutions.
-              </p>
+              <Reveal delay={160}>
+                <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg text-[#CFC2B2] leading-relaxed max-w-xl">
+                  We help businesses build a strong digital presence through creative content,
+                  strategic marketing, brand management and digital solutions.
+                </p>
+              </Reveal>
 
-              <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
-                <Button to="/services" variant="primary" size="lg" className="w-full sm:w-auto">
-                  Explore Our Services
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Button>
-                <Button to="/contact" variant="outline" size="lg" className="w-full sm:w-auto">
-                  Let&apos;s Discuss Your Project
-                </Button>
-              </div>
+              <Reveal delay={260}>
+                <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                  <Button to="/services" variant="primary" size="lg" className="w-full sm:w-auto">
+                    Explore Our Services
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button to="/contact" variant="outline" size="lg" className="w-full sm:w-auto">
+                    Let&apos;s Discuss Your Project
+                  </Button>
+                </div>
+              </Reveal>
             </div>
 
             {/* Creative Editorial Composition */}
-            <div className="lg:col-span-5 animate-fade-up-delay-1">
+            <Reveal className="lg:col-span-5" delay={120}>
               <div className="relative rounded-[1rem] bg-[#49372E] border border-[#D8C4A5]/30 p-5 sm:p-7 lg:p-8">
                 <div className="flex items-center justify-between border-b border-[#F7F1E8]/12 pb-4">
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
@@ -121,12 +126,12 @@ export function HomePage() {
                   <span className="text-xs text-[#CFC2B2]">05 Core Pillars</span>
                 </div>
 
-                <div className="mt-6 space-y-4">
+                <Stagger className="mt-6 space-y-4" step={60}>
                   {servicesData.map((service, index) => (
                     <Link
                       key={service.slug}
                       to={`/services/${service.slug}`}
-                      className="group flex items-center justify-between rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/8 hover:border-[#D8C4A5]/50 px-4 py-3.5 transition-colors"
+                      className="group flex items-center justify-between rounded-[0.625rem] bg-[#2A1B17]/70 border border-[#F7F1E8]/8 hover:border-[#D8C4A5]/50 hover:bg-[#2A1B17] px-4 py-3.5 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5"
                     >
                       <div className="flex items-center gap-3.5">
                         <span className="text-xs font-medium text-[#D8C4A5]/80 tabular-nums">
@@ -137,19 +142,19 @@ export function HomePage() {
                         </span>
                       </div>
                       <ArrowRight
-                        className="h-4 w-4 text-[#CFC2B2] group-hover:text-[#D8C4A5] transition-colors"
+                        className="h-4 w-4 text-[#CFC2B2] group-hover:text-[#D8C4A5] transition-[color,transform] duration-300 group-hover:translate-x-1"
                         aria-hidden="true"
                       />
                     </Link>
                   ))}
-                </div>
+                </Stagger>
 
                 <div className="mt-6 pt-4 border-t border-[#F7F1E8]/12 flex items-center justify-between text-xs text-[#CFC2B2]">
                   <span>Strategy · Design · Execution</span>
                   <span className="text-[#D8C4A5] font-medium">Ravisha Studios</span>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -164,25 +169,31 @@ export function HomePage() {
             />
           </div>
           <div className="lg:col-span-7 space-y-5 text-base sm:text-[17px] leading-relaxed text-[#CFC2B2]">
-            <p className="text-[#F7F1E8]">
-              Ravisha Studios combines creativity, marketing and technology to help businesses build
-              recognisable brands and grow online with confidence.
-            </p>
-            <p>
-              Too often, businesses are forced to coordinate separate freelancers for branding,
-              social media, paid ads and web development—resulting in disconnected messaging and
-              wasted momentum. We bring every discipline together under one thoughtful strategy so
-              your visual identity, campaigns and website work seamlessly as one system.
-            </p>
-            <div className="pt-2">
+            <Reveal>
+              <p className="text-[#F7F1E8]">
+                Ravisha Studios combines creativity, marketing and technology to help businesses build
+                recognisable brands and grow online with confidence.
+              </p>
+            </Reveal>
+            <Reveal delay={90}>
+              <p>
+                Too often, businesses are forced to coordinate separate freelancers for branding,
+                social media, paid ads and web development—resulting in disconnected messaging and
+                wasted momentum. We bring every discipline together under one thoughtful strategy so
+                your visual identity, campaigns and website work seamlessly as one system.
+              </p>
+            </Reveal>
+            <Reveal delay={160}>
+              <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
               >
                 Read our story &amp; approach
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </Section>
@@ -200,11 +211,11 @@ export function HomePage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {servicesData.map((service) => (
             <Card key={service.slug} interactive className="flex flex-col justify-between">
               <div>
-                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
+                <div className="icon-well mb-5 inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
                   <ServiceIcon name={service.iconName} />
                 </div>
                 <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#F7F1E8]">
@@ -218,10 +229,10 @@ export function HomePage() {
               <div className="mt-6 pt-4 border-t border-[#F7F1E8]/10">
                 <Link
                   to={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
+                  className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#D8C4A5] hover:text-[#E6D7BF] transition-colors"
                 >
                   Learn More
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden="true" />
                 </Link>
               </div>
             </Card>
@@ -246,8 +257,8 @@ export function HomePage() {
                 Book a Discovery Chat
               </Button>
             </div>
-          </Card>
-        </div>
+            </Card>
+        </Stagger>
       </Section>
 
       {/* Section 5: Why Ravisha Studios? */}
@@ -261,18 +272,17 @@ export function HomePage() {
             />
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <Stagger className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {whyChooseItems.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className={`rounded-[0.875rem] bg-[#2A1B17] border border-[#D8C4A5]/18 p-5 ${
-                    idx === whyChooseItems.length - 1 ? 'sm:col-span-2' : ''
-                  }`}
+                  staggerClassName={idx === whyChooseItems.length - 1 ? 'sm:col-span-2' : undefined}
+                  className="group h-full rounded-[0.875rem] bg-[#2A1B17] border border-[#D8C4A5]/18 p-5 transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#D8C4A5]/40"
                 >
                   <div className="flex items-start gap-3.5">
-                    <div className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.5rem] bg-[#49372E] border border-[#D8C4A5]/25">
+                    <div className="icon-well mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.5rem] bg-[#49372E] border border-[#D8C4A5]/25">
                       <Icon className="h-4 w-4 text-[#D8C4A5]" aria-hidden="true" />
                     </div>
                     <div>
@@ -287,7 +297,7 @@ export function HomePage() {
                 </div>
               );
             })}
-          </div>
+          </Stagger>
         </div>
       </Section>
 
@@ -301,7 +311,7 @@ export function HomePage() {
           className="mb-14"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {processSteps.map((step) => (
             <Card key={step.number} className="relative flex flex-col justify-between">
               <div>
@@ -321,59 +331,26 @@ export function HomePage() {
               </div>
             </Card>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
-      {/* Section 7: Portfolio Preview */}
-      <Section tone="secondary" spacing="normal">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <SectionHeading
-            eyebrow="Selected Work"
-            title="Capabilities in Practice"
-            description="Concept projects and strategic studio directions illustrating our approach across content, branding, campaigns and web design."
-          />
-          <Button to="/portfolio" variant="outline" size="sm" className="self-start md:self-auto">
-            Explore Full Portfolio
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featuredProjects.map((project) => (
-            <Card key={project.id} interactive className="flex flex-col">
-              <ProjectPreviewVisual project={project} />
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D8C4A5]">
-                  {project.category}
-                </span>
-                {project.isConcept && (
-                  <span className="rounded-full border border-[#D8C4A5]/35 bg-[#2A1B17] px-2.5 py-0.5 text-[11px] font-medium text-[#D8C4A5]">
-                    Concept Project
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-2.5 font-heading text-xl font-semibold text-[#F7F1E8]">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#CFC2B2]">
-                {project.shortDescription}
-              </p>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* Section 8: Final CTA */}
-      <Section tone="primary" spacing="generous">
+      {/* Section 7: Final CTA */}
+      <Section tone="secondary" spacing="generous">
         <div className="rounded-[1.25rem] bg-[#49372E] border border-[#D8C4A5]/35 px-6 py-12 sm:px-12 sm:py-16 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-            Start Your Journey
-          </p>
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
+              Start Your Journey
+            </p>
+          </Reveal>
           <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#F7F1E8]">
-            Ready to Build Something Great?
+            <TextReveal text="Ready to Build Something Great?" />
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-base sm:text-lg text-[#CFC2B2]">
-            Let&apos;s discuss how Ravisha Studios can help your business grow.
-          </p>
+          <Reveal delay={100}>
+            <p className="mt-4 mx-auto max-w-xl text-base sm:text-lg text-[#CFC2B2]">
+              Let&apos;s discuss how Ravisha Studios can help your business grow.
+            </p>
+          </Reveal>
+          <Reveal delay={180}>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button to="/contact" variant="primary" size="lg">
               Start a Project
@@ -383,6 +360,7 @@ export function HomePage() {
               Review Services
             </Button>
           </div>
+          </Reveal>
         </div>
       </Section>
     </>

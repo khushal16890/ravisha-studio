@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/ui/SEO';
-import { Section, SectionHeading } from '../components/ui/Section';
+import { PageIntro, Section, SectionHeading } from '../components/ui/Section';
+import { Reveal, Stagger } from '../components/motion/Motion';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
@@ -17,30 +18,21 @@ export function ServicesPage() {
       />
 
       <Section tone="primary" spacing="normal" className="border-b border-[#D8C4A5]/15">
-        <div className="max-w-3xl animate-fade-up">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C4A5]">
-            <span className="h-px w-5 bg-[#D8C4A5]" aria-hidden="true" />
-            Our Services
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F7F1E8] leading-[1.15]">
-            Integrated Digital Solutions Built Around Business Growth
-          </h1>
-          <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#CFC2B2]">
-            Whether you need a cohesive brand identity, consistent content production, targeted
-            paid acquisition or a high-converting website, each service is designed to deliver
-            practical commercial value.
-          </p>
-        </div>
+        <PageIntro
+          eyebrow="Our Services"
+          title="Integrated Digital Solutions Built Around Business Growth"
+          description="Whether you need a cohesive brand identity, consistent content production, targeted paid acquisition or a high-converting website, each service is designed to deliver practical commercial value."
+        />
       </Section>
 
       <Section tone="secondary" spacing="normal">
-        <div className="space-y-8">
+        <Stagger className="space-y-8" step={90}>
           {servicesData.map((service, index) => (
             <Card key={service.slug} interactive className="p-7 sm:p-9">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
+                    <div className="icon-well inline-flex h-11 w-11 items-center justify-center rounded-[0.625rem] bg-[#2A1B17] border border-[#D8C4A5]/30">
                       <ServiceIcon name={service.iconName} />
                     </div>
                     <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8C4A5]">
@@ -77,7 +69,7 @@ export function ServicesPage() {
                       <Link
                         key={offering.title}
                         to={`/services/${service.slug}`}
-                        className="rounded-[0.625rem] bg-[#2A1B17]/75 border border-[#F7F1E8]/10 hover:border-[#D8C4A5]/45 p-4 transition-colors"
+                        className="rounded-[0.625rem] bg-[#2A1B17]/75 border border-[#F7F1E8]/10 hover:border-[#D8C4A5]/45 hover:-translate-y-0.5 p-4 transition-[border-color,transform,background-color] duration-300"
                       >
                         <h3 className="text-sm font-semibold text-[#F7F1E8]">
                           {offering.title}
@@ -92,12 +84,14 @@ export function ServicesPage() {
               </div>
             </Card>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       <Section tone="primary" spacing="normal">
+        <Reveal>
         <div className="rounded-[1rem] bg-[#49372E] border border-[#D8C4A5]/30 p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <SectionHeading
+            motion={false}
             eyebrow="Custom Engagement"
             title="Need Multiple Services Combined?"
             description="We regularly build blended monthly retainers covering content, social management, ads and web support."
@@ -107,6 +101,7 @@ export function ServicesPage() {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
+        </Reveal>
       </Section>
     </>
   );

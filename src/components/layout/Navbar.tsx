@@ -9,7 +9,6 @@ const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Our Work', to: '/portfolio' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -39,9 +38,9 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-200 border-b ${
+      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 border-b ${
         scrolled
-          ? 'bg-[#2A1B17]/95 backdrop-blur-md border-[#D8C4A5]/20'
+          ? 'bg-[#2A1B17]/95 backdrop-blur-md border-[#D8C4A5]/20 shadow-[0_12px_32px_-22px_rgba(0,0,0,0.8)]'
           : 'bg-[#2A1B17] border-[#F7F1E8]/10'
       }`}
     >
@@ -55,7 +54,7 @@ export function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `text-sm font-medium tracking-wide transition-colors duration-200 py-1 ${
+                `nav-link text-sm font-medium tracking-wide transition-colors duration-200 py-1 ${
                   isActive
                     ? 'text-[#D8C4A5]'
                     : 'text-[#F7F1E8]/85 hover:text-[#D8C4A5]'
@@ -79,17 +78,33 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-[0.5rem] border border-[#D8C4A5]/30 text-[#F7F1E8] hover:text-[#D8C4A5] hover:border-[#D8C4A5] transition-colors"
+          className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-[0.5rem] border border-[#D8C4A5]/30 text-[#F7F1E8] hover:text-[#D8C4A5] hover:border-[#D8C4A5] transition-[color,border-color,transform] duration-300 active:scale-95"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <span className="relative h-5 w-5" aria-hidden="true">
+            <Menu
+              className={`absolute inset-0 h-5 w-5 transition-all duration-300 ${
+                mobileOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
+              }`}
+            />
+            <X
+              className={`absolute inset-0 h-5 w-5 transition-all duration-300 ${
+                mobileOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
+              }`}
+            />
+          </span>
         </button>
       </div>
 
-      {mobileOpen && (
-        <div
-          id="mobile-navigation"
-          className="md:hidden border-t border-[#D8C4A5]/20 bg-[#2A1B17] px-4 py-5 max-h-[calc(100vh-4rem)] overflow-y-auto"
-        >
+      <div
+        id="mobile-navigation"
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+      >
+        <div className="overflow-hidden">
+        <div className="border-t border-[#D8C4A5]/20 bg-[#2A1B17] px-4 py-5 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <NavLink
@@ -125,7 +140,8 @@ export function Navbar() {
             </div>
           </nav>
         </div>
-      )}
+        </div>
+      </div>
     </header>
   );
 }

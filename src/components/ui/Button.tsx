@@ -52,7 +52,7 @@ const sizeStyles: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C4A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1B17] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer';
+  'group inline-flex items-center justify-center gap-2 transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:shadow-[0_10px_24px_-16px_rgba(0,0,0,0.65)] active:translate-y-0 active:shadow-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C4A5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1B17] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none cursor-pointer [&_svg]:transition-transform [&_svg]:duration-300 [&_svg]:ease-[cubic-bezier(0.22,1,0.36,1)] hover:[&_svg]:translate-x-0.5';
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;

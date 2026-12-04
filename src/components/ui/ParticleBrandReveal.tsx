@@ -54,16 +54,19 @@ export function ParticleBrandReveal() {
       tempContext.textAlign = 'center';
       tempContext.textBaseline = 'middle';
 
-      const baseSize = Math.min(width * 0.115, height * 0.19, 112);
+      const baseSize = Math.min(width * 0.18, height * 0.2, 112);
       tempContext.font = `700 ${baseSize}px Georgia, serif`;
-      tempContext.fillText('RAVISHA', width / 2, height / 2 - baseSize * 0.22);
+      const titleWidth = tempContext.measureText('RAVISHA').width;
+      const logoSize = Math.min(baseSize, (width * 0.88 / titleWidth) * baseSize);
+      tempContext.font = `700 ${logoSize}px Georgia, serif`;
+      tempContext.fillText('RAVISHA', width / 2, height / 2 - logoSize * 0.22);
 
-      tempContext.font = `500 ${baseSize * 0.34}px Inter, sans-serif`;
-      tempContext.fillText('STUDIOS', width / 2, height / 2 + baseSize * 0.58);
+      tempContext.font = `500 ${logoSize * 0.34}px Inter, sans-serif`;
+      tempContext.fillText('STUDIOS', width / 2, height / 2 + logoSize * 0.58);
 
       const pixels = tempContext.getImageData(0, 0, targetWidth, targetHeight).data;
       const nextTargets: Array<{ x: number; y: number }> = [];
-      const step = targetWidth < 640 ? 6 : 5;
+      const step = targetWidth < 640 ? 3 : 5;
 
       for (let y = 0; y < targetHeight; y += step) {
         for (let x = 0; x < targetWidth; x += step) {
@@ -91,7 +94,7 @@ export function ParticleBrandReveal() {
 
       makeTargets();
 
-      const count = width < 640 ? 650 : 1000;
+      const count = Math.min(width < 640 ? 900 : 1000, targets.length);
       particles = Array.from({ length: count }, (_, index) => {
         const groundX = (index / (count - 1)) * width;
         const groundY = height - 86;
@@ -105,7 +108,7 @@ export function ParticleBrandReveal() {
           ty: logoY,
           groundX,
           groundY,
-          radius: 0.9 + Math.random() * 1.2,
+          radius: width < 640 ? 0.55 + Math.random() * 0.65 : 0.9 + Math.random() * 1.2,
           alpha: 0.58 + Math.random() * 0.42,
           speed: 0.032 + Math.random() * 0.025,
           offset: Math.random() * Math.PI * 2,
@@ -225,7 +228,7 @@ export function ParticleBrandReveal() {
         }`}
         aria-hidden="true"
       >
-        <span className="font-heading text-5xl font-semibold tracking-[0.12em] text-[#F7F1E8] sm:text-7xl">
+        <span className="font-heading text-[clamp(3.5rem,18vw,7rem)] font-semibold tracking-[0.12em] text-[#F7F1E8]">
           RAVISHA
         </span>
         <span className="mt-3 text-xs font-medium tracking-[0.68em] text-[#D8C4A5] sm:text-sm">

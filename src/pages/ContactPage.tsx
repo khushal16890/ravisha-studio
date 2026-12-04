@@ -41,14 +41,6 @@ interface EnquiryApiResponse {
   error?: string;
 }
 
-const budgetOptions = [
-  'Under ₹40,000 / $500',
-  '₹40,000 – ₹1,25,000 / $500 – $1,500',
-  '₹1,25,000 – ₹2,50,000 / $1,500 – $3,000',
-  '₹2,50,000+ / $3,000+',
-  'Monthly Retainer — Open to Discuss',
-];
-
 const serviceOptions = [
   ...servicesData.map((s) => s.name),
   'Multiple Services / Full Growth Package',
@@ -421,24 +413,19 @@ export function ContactPage() {
                     >
                       Estimated Budget <span className="text-[#D8C4A5]">*</span>
                     </label>
-                    <select
+                    <input
+                      type="text"
                       id="budget"
                       name="budget"
                       required
                       value={values.budget}
                       onChange={(e) => handleChange('budget', e.target.value)}
+                      placeholder="Enter your estimated budget"
                       aria-invalid={Boolean(errors.budget)}
                       className={`${inputBaseClass} ${
                         errors.budget ? 'border-red-400' : 'border-[#F7F1E8]/18'
                       }`}
-                    >
-                      <option value="">Select budget range</option>
-                      {budgetOptions.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
+                    />
                     {errors.budget && (
                       <p className="mt-1.5 text-xs text-red-300">{errors.budget}</p>
                     )}
